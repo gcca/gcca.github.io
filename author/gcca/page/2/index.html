@@ -51,7 +51,960 @@
             </a></h1></div>
     </header>
     <div id="wrapper">
-        <div id="content">            <h4 class="date">Nov 21, 2026</h4>
+        <div id="content">            <h4 class="date">Dec 06, 2026</h4>
+
+            <article class="post">
+                <h2 class="title">
+                    <a href="https://gcca.github.io/2026/12/06/leyes-hacker/" rel="bookmark" title="Permanent Link to &quot;Leyes hacker&quot;">Leyes hacker</a>
+                </h2>
+
+                
+                
+
+                <a class="thumbnail-link" href="https://gcca.github.io/2026/12/06/leyes-hacker/" aria-label="Leyes hacker">
+                    <img class="post-thumbnail" src="https://gcca.github.io/images/thumbnails/04.jpg" alt="" width="888" height="490" loading="lazy" decoding="async" />
+                </a>
+
+                <p>Leyes, teorías, principios y patrones para desarrolladores y tecnólogos.</p>
+<p><strong>Contenido</strong>:</p>
+<ul>
+<li>Leyes<ul>
+<li>90–9–1 Principle (1% Rule)</li>
+<li>90–90 Rule</li>
+<li>Amdahl's Law</li>
+<li>The Broken Windows Theory</li>
+<li>Brooks' Law</li>
+<li>CAP Theorem (Brewer's Theorem)</li>
+<li>Clarke's three laws</li>
+<li>Conway's Law</li>
+<li>Cunningham's Law</li>
+<li>Dunbar's Number</li>
+<li>The Dunning-Kruger Effect</li>
+<li>Fitts' Law</li>
+<li>Gall's Law</li>
+<li>Goodhart's Law</li>
+<li>Hanlon's Razor</li>
+<li>Hick's Law (Hick-Hyman Law)</li>
+<li>Hofstadter's Law</li>
+<li>Hutber's Law</li>
+<li>The Hype Cycle &amp; Amara's Law</li>
+<li>Hyrum's Law (The Law of Implicit Interfaces)</li>
+<li>Jevons' Paradox</li>
+<li>Input-Process-Output (IPO)</li>
+<li>Kernighan's Law</li>
+<li>Koomey's Law</li>
+<li>Linus's Law</li>
+<li>Metcalfe's Law</li>
+<li>Moore's Law</li>
+<li>Murphy's Law / Sod's Law</li>
+<li>Occam's Razor</li>
+<li>Parkinson's Law</li>
+<li>Premature Optimization Effect</li>
+<li>Putt's Law</li>
+<li>Reed's Law</li>
+<li>The Bitter Lesson</li>
+<li>The Ringelmann Effect</li>
+<li>The Law of Conservation of Complexity (Tesler's Law)</li>
+<li>The Law of Demeter</li>
+<li>The Law of Leaky Abstractions</li>
+<li>The Law of the Instrument</li>
+<li>The Law of Triviality</li>
+<li>The Unix Philosophy</li>
+<li>The Scout Rule</li>
+<li>The Second-System Effect</li>
+<li>The Spotify Model</li>
+<li>The Two Pizza Rule</li>
+<li>Twyman's law</li>
+<li>Wadler's Law</li>
+<li>Wheaton's Law</li>
+</ul>
+</li>
+<li>Principios<ul>
+<li>All Models Are Wrong (George Box's Law)</li>
+<li>Chesterton's Fence</li>
+<li>Kerckhoffs's principle</li>
+<li>The Dead Sea Effect</li>
+<li>The Dilbert Principle</li>
+<li>The Pareto Principle (The 80/20 Rule)</li>
+<li>The Shirky Principle</li>
+<li>The Stochastic Parrot</li>
+<li>The Peter Principle</li>
+<li>The Robustness Principle (Postel's Law)</li>
+<li>SOLID</li>
+<li>The Single Responsibility Principle</li>
+<li>The Open/Closed Principle</li>
+<li>The Liskov Substitution Principle</li>
+<li>The Interface Segregation Principle</li>
+<li>The Dependency Inversion Principle</li>
+<li>The DRY Principle</li>
+<li>The KISS principle</li>
+<li>YAGNI</li>
+<li>The Fallacies of Distributed Computing</li>
+<li>The Principle of Least Astonishment</li>
+</ul>
+</li>
+</ul>
+<h2>Introducción</h2>
+<p>Hay muchas leyes que la gente menciona cuando habla de desarrollo. Este repositorio es una referencia y un resumen de algunas de las más comunes. ¡Compártelo y envía PR!</p>
+<p>Con el tiempo, este proyecto podría convertirse en un libro. Las contribuciones se reconocerán siempre que sea razonablemente posible. Consulta las <a href="https://github.com/dwmkerr/hacker-laws/blob/main/.github/contributing.md">pautas de contribución</a> para más detalles.</p>
+<p>Advertencia: este repositorio contiene la explicación de algunas leyes, principios y patrones, pero no <em>aboga</em> por ninguno de ellos. Si deben aplicarse o no siempre será motivo de debate y dependerá en gran medida de aquello en lo que estés trabajando.</p>
+<h2>Leyes</h2>
+<p>Las leyes pueden ser opiniones sobre lo inevitable en el mundo de la ingeniería de software u observaciones irónicas sobre realidades ineludibles.</p>
+<h3>90–9–1 Principle (1% Rule)</h3>
+<p><a href="https://en.wikipedia.org/wiki/1%25_rule_(Internet_culture)">1% Rule en Wikipedia</a></p>
+<p>El 90-9-1 principle sugiere que, dentro de una comunidad de internet como una wiki, el 90% de los participantes solo consume contenido, el 9% edita o modifica contenido y el 1% de los participantes añade contenido.</p>
+<p>Ejemplos reales:</p>
+<ul>
+<li>Un estudio de 2014 sobre cuatro redes sociales digitales de salud encontró que el 1% más activo creó el 73% de las publicaciones, el 9% siguiente aportó en promedio ~25% y el 90% restante aportó en promedio el 2% (<a href="https://www.jmir.org/2014/2/e33/">Referencia</a>)</li>
+</ul>
+<p>Ver también:</p>
+<ul>
+<li>Pareto principle</li>
+</ul>
+<h3>90–90 Rule</h3>
+<p><a href="https://en.wikipedia.org/wiki/Ninety%E2%80%93ninety_rule">90-90 Rule en Wikipedia</a></p>
+<blockquote>
+<p>El primer 90 por ciento del código consume el primer 90 por ciento del tiempo de desarrollo. El 10 por ciento restante del código consume el otro 90 por ciento del tiempo de desarrollo.</p>
+</blockquote>
+<p>Una reinterpretación irónica del Pareto Principle (o 80-20 rule) que pone de relieve las dificultades reales de terminar el trabajo de ingeniería. Esta idea también tiene eco en Hofstadter's Law.</p>
+<p>Ver también:</p>
+<ul>
+<li>Hofstadter's Law</li>
+<li>The Pareto Principle</li>
+</ul>
+<h3>Amdahl's Law</h3>
+<p><a href="https://en.wikipedia.org/wiki/Amdahl%27s_law">Amdahl's Law en Wikipedia</a></p>
+<blockquote>
+<p>Amdahl's Law es una fórmula que muestra el <em>potential speedup</em> de una tarea computacional que puede lograrse al aumentar los recursos de un sistema. Se usa normalmente en parallel computing y permite predecir el beneficio real de aumentar el número de procesadores, que está limitado por el grado en que el programa puede paralelizarse.</p>
+</blockquote>
+<p>Se ilustra mejor con un ejemplo. Si un programa consta de dos partes, la parte A, que debe ejecutarse en un único procesador, y la parte B, que puede paralelizarse, vemos que añadir varios procesadores al sistema que ejecuta el programa solo puede aportar un beneficio limitado. Potencialmente puede mejorar mucho la velocidad de la parte B, pero la velocidad de la parte A seguirá igual.</p>
+<p>El <a href="https://github.com/dwmkerr/hacker-laws/blob/main/images/amdahls-law.svg">diagrama original</a> muestra algunos ejemplos de posibles mejoras de velocidad: el speedup frente al número de procesadores para cuatro porciones paralelizables distintas.</p>
+<p>Como se puede ver, incluso un programa paralelizable en un 50% se beneficiará muy poco más allá de 10 unidades de procesamiento, mientras que un programa paralelizable en un 95% aún puede lograr mejoras de velocidad significativas con más de mil unidades de procesamiento.</p>
+<p>A medida que Moore's Law se desacelera y la velocidad de los procesadores individuales crece cada vez más despacio, la paralelización es clave para mejorar el rendimiento. La programación gráfica es un excelente ejemplo: con el moderno Shader based computing, los píxeles o fragmentos individuales pueden renderizarse en paralelo. Por eso las tarjetas gráficas modernas suelen tener muchos miles de núcleos de procesamiento (GPU o Shader Units).</p>
+<p>Ver también:</p>
+<ul>
+<li>Brooks' Law</li>
+<li>Moore's Law</li>
+</ul>
+<h3>The Broken Windows Theory</h3>
+<p><a href="https://en.wikipedia.org/wiki/Broken_windows_theory">The Broken Windows Theory en Wikipedia</a></p>
+<p>The Broken Windows Theory sugiere que los signos visibles de delincuencia (o de descuido de un entorno) conducen a delitos adicionales y más graves (o a un mayor deterioro del entorno).</p>
+<p>Esta teoría se ha aplicado al desarrollo de software, sugiriendo que el código de mala calidad (o la Technical Debt) puede generar la percepción de que los esfuerzos por mejorar la calidad serán ignorados o infravalorados, lo que conduce a más código de mala calidad. Este efecto se propaga en cascada y provoca una gran disminución de la calidad con el tiempo.</p>
+<p>Ver también:</p>
+<ul>
+<li>Technical Debt</li>
+</ul>
+<p>Ejemplos:</p>
+<ul>
+<li><a href="https://flylib.com/books/en/1.315.1.15/1/">The Pragmatic Programmer: Software Entropy</a></li>
+<li><a href="https://blog.codinghorror.com/the-broken-window-theory/">Coding Horror: The Broken Window Theory</a></li>
+<li><a href="https://opensourceforu.com/2011/05/joy-of-programming-broken-window-theory/">OpenSource: Joy of Programming - The Broken Window Theory</a></li>
+</ul>
+<h3>Brooks' Law</h3>
+<p><a href="https://en.wikipedia.org/wiki/Brooks%27s_law">Brooks' Law en Wikipedia</a></p>
+<blockquote>
+<p>Añadir recursos humanos a un proyecto de desarrollo de software retrasado lo retrasa aún más.</p>
+</blockquote>
+<p>Esta ley sugiere que, en muchos casos, intentar acelerar la entrega de un proyecto que ya va retrasado añadiendo más personas hará que la entrega se retrase todavía más. Brooks deja claro que esto es una simplificación excesiva; sin embargo, el razonamiento general es que, dado el tiempo de incorporación de los nuevos recursos y la sobrecarga de comunicación, la velocidad disminuye en el corto plazo inmediato. Además, muchas tareas pueden no ser divisibles, es decir, no pueden repartirse fácilmente entre más recursos, lo que significa que el posible aumento de velocidad también es menor.</p>
+<p>La frase habitual en el mundo de las entregas «Nueve mujeres no pueden tener un bebé en un mes» se relaciona con Brooks' Law, en particular con el hecho de que algunos tipos de trabajo no son divisibles ni paralelizables.</p>
+<p>Este es un tema central del libro «The Mythical Man Month».</p>
+<p>Ver también:</p>
+<ul>
+<li>Death March</li>
+<li>Lista de lecturas: The Mythical Man Month</li>
+</ul>
+<h3>CAP Theorem (Brewer's Theorem)</h3>
+<p>El CAP Theorem (definido por Eric Brewer) establece que, para un distributed data store, solo pueden ofrecerse dos (como máximo) de las tres garantías siguientes:</p>
+<ul>
+<li>Consistency: al leer datos, cada solicitud recibe los datos <em>más recientes</em> o se devuelve un error</li>
+<li>Availability: al leer datos, cada solicitud recibe <em>una respuesta que no es un error</em>, sin garantía de que se trate de los datos <em>más recientes</em></li>
+<li>Partition Tolerance: cuando falla un número arbitrario de solicitudes de red entre nodos, el sistema sigue funcionando como se espera</li>
+</ul>
+<p>El núcleo del razonamiento es el siguiente. Es imposible garantizar que no se producirá una partición de red (ver The Fallacies of Distributed Computing). Por lo tanto, en caso de partición podemos cancelar la operación (aumentando la consistencia y reduciendo la disponibilidad) o continuar (aumentando la disponibilidad pero reduciendo la consistencia).</p>
+<p>El nombre proviene de las iniciales de las garantías (Consistency, Availability, Partition Tolerance). Es muy importante tener presente que esto <em>no</em> tiene relación con <em>ACID</em>, que tiene una definición distinta de consistencia. Más recientemente se ha desarrollado el PACELC theorem, que añade restricciones de latencia y consistencia cuando la red <em>no</em> está particionada (es decir, cuando el sistema funciona como se espera).</p>
+<p>La mayoría de las plataformas modernas de bases de datos reconocen este teorema de forma implícita al ofrecer al usuario de la base de datos la opción de elegir entre una operación de alta disponibilidad (que podría incluir un «dirty read») o una operación de alta consistencia (por ejemplo, un «quorum acknowledged write»).</p>
+<p>Ejemplos reales:</p>
+<ul>
+<li><a href="https://cloud.google.com/blog/products/gcp/inside-cloud-spanner-and-the-cap-theorem">Inside Google Cloud Spanner and the CAP Theorem</a>: explica en detalle cómo funciona Cloud Spanner, que a primera vista parece una plataforma con <em>todas</em> las garantías de CAP, pero que internamente es en esencia un sistema CP.</li>
+</ul>
+<p>Ver también:</p>
+<ul>
+<li>ACID</li>
+<li>The Fallacies of Distributed Computing</li>
+<li>PACELC</li>
+</ul>
+<h3>Clarke's three laws</h3>
+<p><a href="https://en.wikipedia.org/wiki/Clarke's_three_laws">Clarke's three laws en Wikipedia</a></p>
+<p>Arthur C. Clarke, escritor británico de ciencia ficción, formuló tres adagios conocidos como Clarke's three laws. La tercera ley es la más conocida y la más citada.</p>
+<p>Estas supuestas leyes son:</p>
+<ul>
+<li>Cuando un científico distinguido pero de edad avanzada afirma que algo es posible, es casi seguro que tiene razón. Cuando afirma que algo es imposible, muy probablemente está equivocado.</li>
+<li>La única manera de descubrir los límites de lo posible es aventurarse un poco más allá de ellos, hacia lo imposible.</li>
+<li>Cualquier tecnología suficientemente avanzada es indistinguible de la magia.</li>
+</ul>
+<h3>Conway's Law</h3>
+<p><a href="https://en.wikipedia.org/wiki/Conway%27s_law">Conway's Law en Wikipedia</a></p>
+<p>Esta ley sugiere que los límites técnicos de un sistema reflejarán la estructura de la organización. Se suele mencionar al analizar mejoras organizativas. Conway's Law sugiere que, si una organización está estructurada en muchas unidades pequeñas y desconectadas, el software que produzca también lo estará. Si una organización se construye más bien en torno a «verticals» orientadas a funcionalidades o servicios, los sistemas de software también lo reflejarán.</p>
+<p>Ver también:</p>
+<ul>
+<li>The Spotify Model</li>
+</ul>
+<h3>Cunningham's Law</h3>
+<p><a href="https://en.wikipedia.org/wiki/Ward_Cunningham#Cunningham's_Law">Cunningham's Law en Wikipedia</a></p>
+<blockquote>
+<p>La mejor manera de obtener la respuesta correcta en internet no es hacer una pregunta, sino publicar la respuesta equivocada.</p>
+</blockquote>
+<p>Según Steven McGeady, Ward Cunningham le aconsejó a principios de los años ochenta: «La mejor manera de obtener la respuesta correcta en internet no es hacer una pregunta, sino publicar la respuesta equivocada». McGeady la bautizó como Cunningham's law, aunque Cunningham niega su autoría y la califica de «cita errónea». Aunque originalmente se refería a las interacciones en Usenet, la ley se ha usado para describir cómo funcionan otras comunidades en línea (por ejemplo, Wikipedia, Reddit, Twitter, Facebook).</p>
+<p>Ver también:</p>
+<ul>
+<li><a href="https://xkcd.com/386/">XKCD 386: "Duty Calls"</a></li>
+</ul>
+<h3>Dunbar's Number</h3>
+<p><a href="https://en.wikipedia.org/wiki/Dunbar%27s_number">Dunbar's Number en Wikipedia</a></p>
+<p>«Dunbar's number es un límite cognitivo propuesto para la cantidad de personas con las que se pueden mantener relaciones sociales estables: relaciones en las que un individuo sabe quién es cada persona y cómo se relaciona cada persona con todas las demás». Hay cierto desacuerdo sobre el número exacto. «... [Dunbar] propuso que los humanos solo pueden mantener cómodamente 150 relaciones estables». Situó el número en un contexto más social: «la cantidad de personas a las que no te daría vergüenza unirte sin invitación para tomar algo si te las encontraras por casualidad en un bar». Las estimaciones del número suelen situarse entre 100 y 250.</p>
+<p>Al igual que las relaciones estables entre individuos, la relación de un desarrollador con un codebase requiere esfuerzo para mantenerse. Ante proyectos grandes y complicados, o ante la responsabilidad sobre muchos proyectos, nos apoyamos en convenciones, políticas y procedimientos modelados para escalar. Conviene tener presente Dunbar's number no solo a medida que crece una oficina, sino también al definir el alcance del trabajo de un equipo o al decidir cuándo un sistema debería invertir en herramientas que ayuden a modelar y automatizar la sobrecarga logística. Llevado a un contexto de ingeniería, es el número de proyectos (o la complejidad normalizada de un único proyecto) para los que te sentirías con la confianza de unirte a una on-call rotation para darles soporte.</p>
+<p>Ver también:</p>
+<ul>
+<li>Conway's Law</li>
+</ul>
+<h3>The Dunning-Kruger Effect</h3>
+<p><a href="https://en.wikipedia.org/wiki/Dunning%E2%80%93Kruger_effect">The Dunning-Kruger Effect en Wikipedia</a></p>
+<blockquote>
+<p>Si eres incompetente, no puedes saber que eres incompetente... Las habilidades que necesitas para producir una respuesta correcta son exactamente las habilidades que necesitas para reconocer qué es una respuesta correcta.</p>
+<p>(<a href="https://en.wikipedia.org/wiki/David_Dunning">David Dunning</a>)</p>
+</blockquote>
+<p>The Dunning–Kruger effect es un sesgo cognitivo teórico descrito por David Dunning y Justin Kruger en un estudio y artículo de psicología de 1999. El estudio sugiere que las personas con un bajo nivel de habilidad en una tarea tienden a sobrestimar su habilidad en dicha tarea. La razón propuesta para este sesgo es que se requiere una <em>conciencia</em> suficiente de la complejidad de un problema o dominio para que una persona pueda formarse una opinión fundamentada sobre su capacidad para trabajar en ese dominio.</p>
+<p>The Dunning-Kruger effect se ha usado a veces para describir un efecto relacionado, aunque no necesariamente implicado, que podría formularse así: «Cuanto menos entiende una persona un dominio, más probable es que crea que puede resolver fácilmente los problemas de ese dominio, ya que es más probable que lo vea como algo <em>sencillo</em>». Este efecto más general es muy relevante en tecnología. Sugeriría que las personas menos familiarizadas con un dominio, como los miembros del equipo sin perfil técnico o con menos experiencia, tienen más probabilidades de <em>subestimar</em> el esfuerzo necesario para resolver un problema en ese ámbito.</p>
+<p>A medida que crecen la comprensión y la experiencia de una persona en un dominio, es muy posible que se encuentre con otro efecto: tiende a <em>sobrestimar</em> la capacidad de <em>los demás</em> o a <em>subestimar</em> la propia, por haber adquirido tanta experiencia en el dominio. En todos los casos, estos efectos son <em>sesgos cognitivos</em>. Como con cualquier sesgo, entender que puede estar presente suele bastar para ayudar a evitar sus problemas, ya que, cuando se es consciente de un sesgo, se pueden incorporar más aportaciones y opiniones para intentar eliminarlo. Un sesgo estrechamente relacionado es el de <a href="https://en.wikipedia.org/wiki/Illusory_superiority">Illusory superiority</a>.</p>
+<p>Ejemplos reales:</p>
+<h3>Fitts' Law</h3>
+<p><a href="https://en.wikipedia.org/wiki/Fitts%27s_law">Fitts' Law en Wikipedia</a></p>
+<p>Fitts' law predice que el tiempo necesario para desplazarse hasta un área objetivo es función de la distancia al objetivo dividida entre el ancho del objetivo.</p>
+<p>El <a href="https://github.com/dwmkerr/hacker-laws/blob/main/images/fitts-law.svg">diagrama original</a> muestra la distancia D hasta un objetivo y el ancho W de ese objetivo.</p>
+<p>Las consecuencias de esta ley indican que, al diseñar la UX o la UI, los elementos interactivos deben ser lo más grandes posible y la distancia entre el área de atención del usuario y el elemento interactivo debe ser lo más pequeña posible. Esto tiene consecuencias en el diseño, como agrupar cerca unas de otras las tareas que suelen usarse juntas.</p>
+<p>También formaliza el concepto de «magic corners», las esquinas de la pantalla hacia las que un usuario puede «barrer» el ratón para alcanzarlas fácilmente, y donde se pueden colocar elementos clave de la UI. El botón Inicio de Windows está en una magic corner, lo que facilita seleccionarlo; como contraste interesante, el botón de «cerrar ventana» de macOS <em>no</em> está en una magic corner, lo que dificulta pulsarlo por error.</p>
+<p>Ver también:</p>
+<ul>
+<li><a href="https://www.semanticscholar.org/paper/The-information-capacity-of-the-human-motor-system-Fitts/634c9fde5f1c411e4487658ac738dcf18d98ea8d">The information capacity of the human motor system in controlling the amplitude of movement.</a></li>
+</ul>
+<h3>Gall's Law</h3>
+<p><a href="https://en.wikipedia.org/wiki/John_Gall_(author)#Gall's_law">Gall's Law en Wikipedia</a></p>
+<blockquote>
+<p>Invariablemente se constata que un sistema complejo que funciona ha evolucionado a partir de un sistema simple que funcionaba. Un sistema complejo diseñado desde cero nunca funciona y no se puede parchear para que funcione. Hay que volver a empezar con un sistema simple que funcione.</p>
+<p>(<a href="https://en.wikipedia.org/wiki/John_Gall_(author)">John Gall</a>)</p>
+</blockquote>
+<p>Gall's Law implica que los intentos de <em>diseñar</em> sistemas muy complejos probablemente fracasen. Los sistemas muy complejos rara vez se construyen de una sola vez; más bien evolucionan a partir de sistemas más simples.</p>
+<p>El ejemplo clásico es la World Wide Web. En su estado actual es un sistema muy complejo. Sin embargo, se definió inicialmente como una forma sencilla de compartir contenido entre instituciones académicas. Tuvo mucho éxito en el cumplimiento de esos objetivos y fue evolucionando hasta volverse más compleja con el tiempo.</p>
+<p>Ver también:</p>
+<ul>
+<li>KISS (Keep It Simple, Stupid)</li>
+</ul>
+<h3>Goodhart's Law</h3>
+<p><a href="https://en.wikipedia.org/wiki/Goodhart's_law">Goodhart's Law en Wikipedia</a></p>
+<blockquote>
+<p>Cualquier regularidad estadística observada tenderá a desmoronarse en cuanto se ejerza presión sobre ella con fines de control.</p>
+<p><em>Charles Goodhart</em></p>
+</blockquote>
+<p>También se cita habitualmente como:</p>
+<blockquote>
+<p>Cuando una medida se convierte en un objetivo, deja de ser una buena medida.</p>
+<p><em>Marilyn Strathern</em></p>
+</blockquote>
+<p>La ley establece que las optimizaciones guiadas por mediciones podrían llevar a devaluar el propio resultado de la medición. Un conjunto de medidas excesivamente selectivo (<a href="https://en.wikipedia.org/wiki/Performance_indicator">KPI</a>) aplicado a ciegas a un proceso produce un efecto distorsionado. Las personas tienden a optimizar localmente «haciendo trampa» con el sistema para satisfacer determinadas métricas, en lugar de prestar atención al resultado global de sus acciones.</p>
+<p>Ejemplos reales:</p>
+<ul>
+<li>Las pruebas sin aserciones satisfacen las expectativas de cobertura de código, a pesar de que la intención de la métrica era crear software bien probado.</li>
+<li>Una puntuación de rendimiento de los desarrolladores basada en el número de líneas confirmadas en commits conduce a un codebase inflado sin justificación.</li>
+</ul>
+<p>Ver también:</p>
+<ul>
+<li><a href="https://coffeeandjunk.com/goodharts-campbells-law/">Goodhart’s Law: How Measuring The Wrong Things Drive Immoral Behaviour</a></li>
+<li><a href="https://web.archive.org/web/20220101185323/https://dilbert.com/strip/1995-11-13">Dilbert sobre el software sin bugs</a></li>
+</ul>
+<h3>Hanlon's Razor</h3>
+<p><a href="https://en.wikipedia.org/wiki/Hanlon%27s_razor">Hanlon's Razor en Wikipedia</a></p>
+<blockquote>
+<p>Nunca atribuyas a la maldad lo que se explica adecuadamente por la estupidez.</p>
+<p>Robert J. Hanlon</p>
+</blockquote>
+<p>Este principio sugiere que las acciones que tienen un resultado negativo no fueron fruto de la mala voluntad. Más bien, es más probable que el resultado negativo se deba a que esas acciones o su impacto no se comprendieron del todo.</p>
+<h3>Hick's Law (Hick-Hyman Law)</h3>
+<p><a href="https://en.wikipedia.org/wiki/Hick%27s_law">Hick's law en Wikipedia</a></p>
+<blockquote>
+<p>El tiempo de decisión crece logarítmicamente con el número de opciones entre las que puedes elegir.</p>
+<p>William Edmund Hick y Ray Hyman</p>
+</blockquote>
+<p>En la siguiente ecuación, <code>T</code> es el tiempo para tomar una decisión, <code>n</code> es el número de opciones y <code>b</code> es una constante que se determina mediante el análisis de los datos.</p>
+<div class="math">$$T = b \log_2(n + 1)$$</div>
+<p>Esta ley solo se aplica cuando las opciones están <em>ordenadas</em>, por ejemplo, alfabéticamente. Esto está implícito en el logaritmo en base dos, que implica que quien decide está realizando esencialmente una <em>binary search</em>. Si las opciones no están bien ordenadas, los experimentos muestran que el tiempo empleado es lineal.</p>
+<p>Esto tiene un impacto significativo en el diseño de UI: asegurarse de que los usuarios puedan buscar fácilmente entre las opciones conduce a una toma de decisiones más rápida.</p>
+<p>También se ha mostrado, en relación con Hick's Law, una correlación entre el CI y el tiempo de reacción, como se expone en <a href="https://www.sciencedirect.com/science/article/pii/S0022440599000369">Speed of Information Processing: Developmental Change and Links to Intelligence</a>.</p>
+<p>Ver también:</p>
+<ul>
+<li>Fitts's Law</li>
+</ul>
+<h3>Hofstadter's Law</h3>
+<p><a href="https://en.wikipedia.org/wiki/Hofstadter%27s_law">Hofstadter's Law en Wikipedia</a></p>
+<blockquote>
+<p>Siempre lleva más tiempo del que esperas, incluso cuando tienes en cuenta Hofstadter's Law.</p>
+<p>(Douglas Hofstadter)</p>
+</blockquote>
+<p>Es posible que oigas mencionar esta ley al revisar estimaciones de cuánto tardará algo. Parece una obviedad en el desarrollo de software que no solemos ser muy buenos estimando con precisión cuánto tardará algo en entregarse.</p>
+<p>Procede del libro «Gödel, Escher, Bach: An Eternal Golden Braid».</p>
+<p>Ver también:</p>
+<ul>
+<li>Lista de lecturas: Gödel, Escher, Bach: An Eternal Golden Braid</li>
+</ul>
+<h3>Hutber's Law</h3>
+<p><a href="https://en.wikipedia.org/wiki/Hutber%27s_law">Hutber's Law en Wikipedia</a></p>
+<blockquote>
+<p>Mejora significa deterioro.</p>
+<p>(<a href="https://en.wikipedia.org/wiki/Patrick_Hutber">Patrick Hutber</a>)</p>
+</blockquote>
+<p>Esta ley sugiere que las mejoras en un sistema provocarán deterioro en otras partes, u ocultarán otro deterioro, lo que en conjunto conduce a una degradación respecto al estado actual del sistema.</p>
+<p>Por ejemplo, una reducción de la latencia de respuesta de un endpoint concreto podría causar un aumento del throughput y problemas de capacidad más adelante en el flujo de una solicitud, afectando a un subsistema completamente distinto.</p>
+<h3>The Hype Cycle &amp; Amara's Law</h3>
+<p><a href="https://en.wikipedia.org/wiki/Hype_cycle">The Hype Cycle en Wikipedia</a></p>
+<blockquote>
+<p>Tendemos a sobrestimar el efecto de una tecnología a corto plazo y a subestimar su efecto a largo plazo.</p>
+<p>(Roy Amara)</p>
+</blockquote>
+<p>The Hype Cycle es una representación visual del entusiasmo y el desarrollo de la tecnología a lo largo del tiempo, creada originalmente por Gartner. Se entiende mejor con una imagen: el <a href="https://github.com/dwmkerr/hacker-laws/blob/main/images/hype-cycle.svg">diagrama original</a> muestra las expectativas a lo largo del tiempo, pasando por el technology trigger, el peak of inflated expectations, el trough of disillusionment, el slope of enlightenment y el plateau of productivity.</p>
+<p>En resumen, este ciclo sugiere que normalmente se produce una explosión de entusiasmo en torno a una nueva tecnología y su posible impacto. Los equipos suelen lanzarse rápidamente a estas tecnologías y a veces acaban decepcionados con los resultados. Esto puede deberse a que la tecnología aún no es lo bastante madura o a que sus aplicaciones reales todavía no se han materializado del todo. Tras cierto tiempo, las capacidades de la tecnología aumentan, crecen las oportunidades prácticas de usarla y los equipos por fin pueden ser productivos. La cita de Roy Amara lo resume de la forma más concisa: «Tendemos a sobrestimar el efecto de una tecnología a corto plazo y a subestimarlo a largo plazo».</p>
+<h3>Hyrum's Law (The Law of Implicit Interfaces)</h3>
+<p><a href="http://www.hyrumslaw.com/">Hyrum's Law en línea</a></p>
+<blockquote>
+<p>Con un número suficiente de usuarios de una API,
+no importa lo que prometas en el contrato:
+alguien dependerá de todos los comportamientos
+observables de tu sistema.</p>
+<p>(Hyrum Wright)</p>
+</blockquote>
+<p>Ver también:</p>
+<ul>
+<li>The Law of Leaky Abstractions</li>
+<li><a href="https://xkcd.com/1172/">XKCD 1172</a></li>
+</ul>
+<h3>Jevons' Paradox</h3>
+<p><a href="https://en.wikipedia.org/wiki/Jevons_paradox">Jevons' Paradox en Wikipedia</a></p>
+<blockquote>
+<p>Es una completa confusión de ideas suponer que el uso económico del combustible equivale a un consumo menor. La verdad es justamente lo contrario.</p>
+<p><em>William Stanley Jevons (1865)</em></p>
+</blockquote>
+<p>Lleva el nombre del economista William Stanley Jevons, quien observó en 1865 que las mejoras en la eficiencia de las máquinas que quemaban carbón llevaron a un <em>aumento</em> del consumo de carbón, no a una disminución. Las máquinas más eficientes hicieron que el carbón fuera económicamente atractivo para más aplicaciones, lo que elevó la demanda total.</p>
+<p>En el software y la tecnología:</p>
+<ul>
+<li>Las CPU más rápidas permiten software que consume más recursos</li>
+<li>Los mejores algoritmos de compresión llevan a distribuir archivos más grandes</li>
+<li>Las redes más rápidas dan como resultado páginas web más pesadas</li>
+</ul>
+<p>La paradoja sugiere que las ganancias de eficiencia no reducen el uso de recursos, sino que, de hecho, con el tiempo pueden llevar a un mayor consumo. <a href="https://en.wikipedia.org/wiki/Wirth%27s_law">Wirth's Law</a> y <a href="https://en.wikipedia.org/wiki/Andy_and_Bill%27s_law">Andy and Bill's Law</a> también son ejemplos de Jevons' Paradox aplicada a la computación.</p>
+<p>Ver también:</p>
+<ul>
+<li>Moore's Law</li>
+<li>Koomey's Law</li>
+</ul>
+<h3>Input-Process-Output (IPO)</h3>
+<p><a href="https://en.wikipedia.org/wiki/IPO_model">Input–Process–Output en Wikipedia</a></p>
+<p>Los sistemas pueden ser increíblemente complejos, pero por lo general pueden descomponerse en partes más pequeñas que siguen un patrón simple:</p>
+<ol>
+<li>Se proporciona una entrada</li>
+<li>Se realiza algún tipo de procesamiento o transformación</li>
+<li>Se devuelve una salida</li>
+</ol>
+<p>Una función de ordenamiento en un lenguaje de programación o en un sistema podría ser un ejemplo clásico del patrón IPO: una entrada arbitraria se ordena según un predicado y se devuelve. Un servidor web podría modelarse como un sistema IPO, en el que las solicitudes HTTP se transforman en respuestas HTTP. Un sistema de IA generativa sumamente complejo también podría modelarse de esta manera: la entrada del usuario pasa por un modelo complejo y se genera una respuesta.</p>
+<p>El patrón IPO está presente de distintas formas en casi todos los dominios tecnológicos, desde los lenguajes de <a href="https://en.wikipedia.org/wiki/Functional_programming">functional programming</a>, que siguen explícitamente patrones IPO, hasta The Unix Philosophy, que sugiere que se pueden construir sistemas muy complejos encadenando muchos programas IPO simples.</p>
+<p>Ver también:</p>
+<ul>
+<li>The Unix Philosophy</li>
+</ul>
+<h3>Kernighan's Law</h3>
+<blockquote>
+<p>Depurar es el doble de difícil que escribir el código en primer lugar. Por lo tanto, si escribes el código de la forma más ingeniosa posible, por definición no eres lo bastante listo para depurarlo.</p>
+<p>(Brian Kernighan)</p>
+</blockquote>
+<p>Kernighan's Law lleva el nombre de <a href="https://en.wikipedia.org/wiki/Brian_Kernighan">Brian Kernighan</a> y se deriva de una cita del libro de Kernighan y Plauger <a href="https://en.wikipedia.org/wiki/The_Elements_of_Programming_Style">The Elements of Programming Style</a>:</p>
+<blockquote>
+<p>Todo el mundo sabe que depurar es el doble de difícil que escribir un programa en primer lugar. Así que, si eres todo lo ingenioso que puedes ser al escribirlo, ¿cómo vas a depurarlo?</p>
+</blockquote>
+<p>Aunque es hiperbólica, Kernighan's Law argumenta que se debe preferir el código simple al código complejo, porque depurar cualquier problema que surja en código complejo puede ser costoso o incluso inviable.</p>
+<p>Ver también:</p>
+<ul>
+<li>The KISS Principle</li>
+<li>The Unix Philosophy</li>
+<li>Occam's Razor</li>
+</ul>
+<h3>Koomey's Law</h3>
+<p><a href="https://en.wikipedia.org/wiki/Koomey%27s_law">Koomey's Law en Wikipedia</a></p>
+<blockquote>
+<p>...con una carga de cómputo fija, la cantidad de batería que necesitas se reducirá a la mitad cada año y medio.</p>
+<p>(Jonathan Koomey)</p>
+</blockquote>
+<p>En 2010, el profesor Jonathan Koomey descubrió que la tendencia en el número de cómputos por julio de energía disipada había sido notablemente estable. Esta tendencia pasó a conocerse como Koomey's Law: la cantidad de batería necesaria para una carga de cómputo dada se reduciría a la mitad cada 2,5 años.</p>
+<p>Koomey realizó un análisis de seguimiento en 2010 y encontró que esta tendencia se había desacelerado, de forma similar a como se había desacelerado Moore's Law. Esto parecía estar relacionado con los límites de cuán pequeños pueden fabricarse los transistores, así como con <a href="https://en.wikipedia.org/wiki/Dennard_scaling">Dennard Scaling</a>.</p>
+<p>Ver también:</p>
+<ul>
+<li>Moore's Law</li>
+<li><a href="https://en.wikipedia.org/wiki/Dennard_scaling">Dennard Scaling</a></li>
+</ul>
+<h3>Linus's Law</h3>
+<p><a href="https://en.wikipedia.org/wiki/Linus%27s_law">Linus's Law en Wikipedia</a></p>
+<blockquote>
+<p>Con suficientes ojos, todos los bugs son superficiales.</p>
+<p><em>Eric S. Raymond</em></p>
+</blockquote>
+<p>Esta ley simplemente afirma que cuantas más personas puedan ver un problema, mayor es la probabilidad de que alguien ya haya visto y resuelto ese problema, o uno muy parecido.</p>
+<p>Aunque originalmente se usó para describir el valor de los modelos de código abierto para los proyectos, puede aceptarse para cualquier tipo de proyecto de software. También puede extenderse a los procesos: más revisiones de código, más análisis estático y procesos de pruebas multidisciplinarios harán que los problemas sean más visibles y fáciles de identificar.</p>
+<p>Un enunciado más formal puede ser:</p>
+<blockquote>
+<p>Con una base lo bastante grande de beta testers y codesarrolladores, casi todos los problemas se caracterizarán rápidamente y podrán ser resueltos por alguien que ya se haya topado con un problema similar.</p>
+</blockquote>
+<p>Esta ley se nombró en honor a <a href="https://en.wikipedia.org/wiki/Linus_Torvalds">Linus Torvalds</a> en el libro de Eric S. Raymond «<a href="https://en.wikipedia.org/wiki/The_Cathedral_and_the_Bazaar">The Cathedral and the Bazaar</a>».</p>
+<h3>Metcalfe's Law</h3>
+<p><a href="https://en.wikipedia.org/wiki/Metcalfe's_law">Metcalfe's Law en Wikipedia</a></p>
+<blockquote>
+<p>En teoría de redes, el valor de un sistema crece aproximadamente como el cuadrado del número de usuarios del sistema.</p>
+</blockquote>
+<p>Esta ley se basa en el número de conexiones posibles entre pares dentro de un sistema y está estrechamente relacionada con Reed's Law. Odlyzko y otros han argumentado que tanto Reed's Law como Metcalfe's Law sobrestiman el valor del sistema al no tener en cuenta los límites de la cognición humana sobre los efectos de red; ver Dunbar's Number.</p>
+<p>Ver también:</p>
+<ul>
+<li>Reed's Law</li>
+<li>Dunbar's Number</li>
+</ul>
+<h3>Moore's Law</h3>
+<p><a href="https://en.wikipedia.org/wiki/Moore%27s_law">Moore's Law en Wikipedia</a></p>
+<blockquote>
+<p>El número de transistores en un circuito integrado se duplica aproximadamente cada dos años.</p>
+</blockquote>
+<p>A menudo usada para ilustrar la enorme velocidad con la que ha mejorado la tecnología de semiconductores y chips, la predicción de Moore resultó ser muy precisa desde la década de 1970 hasta finales de la década de 2000. En años más recientes, la tendencia ha cambiado ligeramente, en parte debido a los <a href="https://en.wikipedia.org/wiki/Quantum_tunnelling">límites físicos al grado en que pueden miniaturizarse los componentes</a>. Sin embargo, los avances en la paralelización y los cambios potencialmente revolucionarios en la tecnología de semiconductores y la computación cuántica podrían hacer que Moore's Law siga cumpliéndose durante las próximas décadas.</p>
+<p>Ver también:</p>
+<ul>
+<li>Koomey's Law</li>
+</ul>
+<h3>Murphy's Law / Sod's Law</h3>
+<p><a href="https://en.wikipedia.org/wiki/Murphy%27s_law">Murphy's Law en Wikipedia</a></p>
+<blockquote>
+<p>Todo lo que puede salir mal, saldrá mal.</p>
+</blockquote>
+<p>Asociada a <a href="https://en.wikipedia.org/wiki/Edward_A._Murphy_Jr.">Edward A. Murphy, Jr</a>, <em>Murphy's Law</em> afirma que si algo puede salir mal, saldrá mal.</p>
+<p>Es un dicho común entre los desarrolladores. A veces lo inesperado ocurre durante el desarrollo, las pruebas o incluso en producción. Esto también puede relacionarse con <em>Sod's Law</em> (más común en el inglés británico):</p>
+<blockquote>
+<p>Si algo puede salir mal, saldrá mal, y en el peor momento posible.</p>
+</blockquote>
+<p>Estas «leyes» se usan generalmente en un sentido cómico. Sin embargo, fenómenos como <em>Confirmation Bias</em> y <em>Selection Bias</em> pueden llevar a las personas a darles quizá demasiada importancia (la mayoría de las veces, cuando las cosas funcionan, pasan desapercibidas; los fallos, en cambio, se notan más y generan más discusión).</p>
+<p>Ver también:</p>
+<ul>
+<li>Confirmation Bias</li>
+<li>Selection Bias</li>
+</ul>
+<h3>Occam's Razor</h3>
+<p><a href="https://en.wikipedia.org/wiki/Occam's_razor">Occam's Razor en Wikipedia</a></p>
+<blockquote>
+<p>No deben multiplicarse las entidades sin necesidad.</p>
+<p>William of Ockham</p>
+</blockquote>
+<p>Occam's razor dice que, entre varias soluciones posibles, la más probable es la que tiene el menor número de conceptos y supuestos. Esa solución es la más simple y resuelve solo el problema dado, sin introducir accidental complexity ni posibles consecuencias negativas.</p>
+<p>Ver también:</p>
+<ul>
+<li>YAGNI</li>
+<li><a href="https://en.wikipedia.org/wiki/No_Silver_Bullet">No Silver Bullet: Accidental Complexity and Essential Complexity</a></li>
+</ul>
+<p>Ejemplo:</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Lean_software_development#Eliminate_waste">Lean Software Development: Eliminate Waste</a></li>
+</ul>
+<h3>Parkinson's Law</h3>
+<p><a href="https://en.wikipedia.org/wiki/Parkinson%27s_law">Parkinson's Law en Wikipedia</a></p>
+<blockquote>
+<p>El trabajo se expande hasta llenar el tiempo disponible para completarlo.</p>
+</blockquote>
+<p>En su contexto original, esta ley se basaba en estudios sobre burocracias. Puede aplicarse de forma pesimista a las iniciativas de desarrollo de software, con la teoría de que los equipos serán ineficientes hasta que se acerquen los plazos y luego se apresurarán a completar el trabajo antes del plazo, lo que vuelve algo arbitrario el plazo real.</p>
+<p>Ver también:</p>
+<ul>
+<li>Hofstadter's Law</li>
+</ul>
+<h3>Premature Optimization Effect</h3>
+<p><a href="http://wiki.c2.com/?PrematureOptimization">Premature Optimization en WikiWeb</a></p>
+<blockquote>
+<p>La premature optimization es la raíz de todos los males.</p>
+<p><a href="https://twitter.com/realdonaldknuth?lang=en">(Donald Knuth)</a></p>
+</blockquote>
+<p>Sin embargo, <em>Premature Optimization</em> puede definirse (en términos menos cargados) como optimizar antes de saber que lo necesitamos.</p>
+<h3>Putt's Law</h3>
+<p><a href="https://en.wikipedia.org/wiki/Putt%27s_Law_and_the_Successful_Technocrat">Putt's Law en Wikipedia</a></p>
+<blockquote>
+<p>La tecnología está dominada por dos tipos de personas: las que entienden lo que no gestionan y las que gestionan lo que no entienden.</p>
+</blockquote>
+<p>A Putt's Law suele seguirle Putt's Corollary:</p>
+<blockquote>
+<p>Toda jerarquía técnica, con el tiempo, desarrolla una competence inversion.</p>
+</blockquote>
+<p>Estas afirmaciones sugieren que, debido a diversos criterios de selección y tendencias en la forma en que se organizan los grupos, habrá cierto número de personas capacitadas en los niveles operativos de una organización técnica y cierto número de personas en puestos directivos que no son conscientes de las complejidades y los desafíos del trabajo que gestionan. Esto puede deberse a fenómenos como The Peter Principle o The Dilbert Principle.</p>
+<p>Sin embargo, hay que subrayar que leyes como esta son generalizaciones enormes y pueden aplicarse a <em>algunos</em> tipos de organizaciones y no a otros.</p>
+<p>Ver también:</p>
+<ul>
+<li>The Peter Principle</li>
+<li>The Dilbert Principle</li>
+</ul>
+<h3>Reed's Law</h3>
+<p><a href="https://en.wikipedia.org/wiki/Reed's_law">Reed's Law en Wikipedia</a></p>
+<blockquote>
+<p>La utilidad de las redes grandes, en particular de las redes sociales, escala exponencialmente con el tamaño de la red.</p>
+</blockquote>
+<p>Esta ley se basa en la teoría de grafos, donde la utilidad escala como el número de subgrupos posibles, que crece más rápido que el número de participantes o el número de conexiones posibles entre pares. Odlyzko y otros han argumentado que Reed's Law sobrestima la utilidad del sistema al no tener en cuenta los límites de la cognición humana sobre los efectos de red; ver Dunbar's Number.</p>
+<p>Ver también:</p>
+<ul>
+<li>Metcalfe's Law</li>
+<li>Dunbar's Number</li>
+</ul>
+<h3>The Bitter Lesson</h3>
+<p><a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">The Bitter Lesson, de Richard S. Sutton</a></p>
+<blockquote>
+<p>La mayor lección que se puede extraer de 70 años de investigación en IA es que los métodos generales que aprovechan la computación son, en última instancia, los más eficaces, y por un amplio margen.</p>
+<p>Richard S. Sutton (2019)</p>
+</blockquote>
+<p>La «Bitter Lesson», enunciada por <a href="https://en.wikipedia.org/wiki/Richard_S._Sutton">Rich S. Sutton</a>, dice que la escala (tanto en datos como en potencia de cómputo) ha impulsado los avances más significativos en la investigación en IA, más que las sutilezas de los propios métodos de investigación.</p>
+<p>Sutton sugiere además que esto indica que deberíamos dejar de intentar construir modelos simplificados (o incluso complejos) de la mente, ya que la historia ha demostrado que, a largo plazo, estos siempre han fracasado en comparación con (por ejemplo) escalar la capacidad de las redes neuronales y aplicar métodos existentes como la convolución.</p>
+<h3>The Ringelmann Effect</h3>
+<p><a href="https://en.wikipedia.org/wiki/Ringelmann_effect">The Ringelmann effect en Wikipedia</a></p>
+<p>The Ringelmann Effect es la tendencia de un individuo a volverse cada vez más ineficiente a medida que más personas participan en una tarea. En otras palabras, cuantos más individuos se añaden a un equipo, más disminuye el rendimiento individual promedio. Se cree que intervienen múltiples causas, entre ellas la pérdida de motivación («<a href="https://en.wikipedia.org/wiki/Social_loafing">social loafing</a>») y las dificultades de coordinación.</p>
+<p>Ver también:</p>
+<ul>
+<li>Brooks' Law</li>
+</ul>
+<h3>The Law of Conservation of Complexity (Tesler's Law)</h3>
+<p><a href="https://en.wikipedia.org/wiki/Law_of_conservation_of_complexity">The Law of Conservation of Complexity en Wikipedia</a></p>
+<p>Esta ley afirma que en un sistema existe cierta cantidad de complejidad que no se puede reducir.</p>
+<p>Parte de la complejidad de un sistema es «involuntaria». Es consecuencia de una mala estructura, de errores o simplemente de un mal modelado del problema que se quiere resolver. La complejidad involuntaria puede reducirse (o eliminarse). Sin embargo, parte de la complejidad es «intrínseca», como consecuencia de la complejidad inherente al problema que se resuelve. Esta complejidad puede trasladarse, pero no eliminarse.</p>
+<p>Un elemento interesante de esta ley es la sugerencia de que, aun simplificando todo el sistema, la complejidad intrínseca no se reduce: <em>se traslada al usuario</em>, que debe comportarse de una forma más compleja.</p>
+<h3>The Law of Demeter</h3>
+<p><a href="https://en.wikipedia.org/wiki/Law_of_Demeter">The Law of Demeter en Wikipedia</a></p>
+<blockquote>
+<p>No hables con extraños.</p>
+</blockquote>
+<p>The Law of Demeter, también conocida como «The Principle of Least Knowledge», es un principio de diseño de software especialmente relevante en los lenguajes object orientated.</p>
+<p>Afirma que una unidad de software solo debe hablar con sus colaboradores inmediatos. Un objeto <code>A</code> con una referencia a un objeto <code>B</code> puede llamar a sus métodos, pero si <code>B</code> tiene una referencia a un objeto <code>C</code>, <code>A</code> no debe llamar a los métodos de <code>C</code>. Así, si <code>C</code> tiene un método <code>doThing()</code>, <code>A</code> no debe invocarlo directamente: <code>B.getC().doThis()</code>.</p>
+<p>Seguir este principio limita el alcance de los cambios, lo que los hace más fáciles y seguros en el futuro.</p>
+<h3>The Law of Leaky Abstractions</h3>
+<p><a href="https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/">The Law of Leaky Abstractions en Joel on Software</a></p>
+<blockquote>
+<p>Todas las abstracciones no triviales son, en algún grado, leaky.</p>
+<p>(<a href="https://twitter.com/spolsky">Joel Spolsky</a>)</p>
+</blockquote>
+<p>Esta ley afirma que las abstracciones, que en computación se usan generalmente para simplificar el trabajo con sistemas complicados, en ciertas situaciones tendrán un «leak» de elementos del sistema subyacente, lo que hace que la abstracción se comporte de forma inesperada.</p>
+<p>El ejemplo anterior puede volverse más complejo cuando se introducen <em>más</em> abstracciones. El sistema operativo Linux permite acceder a archivos a través de una red, pero representarlos localmente como archivos «normales». Esta abstracción tendrá un «leak» si hay fallos de red. Si un desarrollador trata estos archivos como archivos «normales», sin considerar que pueden estar sujetos a la latencia y los fallos de la red, las soluciones tendrán bugs.</p>
+<p>El artículo que describe la ley sugiere que una dependencia excesiva de las abstracciones, combinada con una comprensión pobre de los procesos subyacentes, en algunos casos hace que lidiar con el problema en cuestión sea <em>más</em> complejo.</p>
+<p>Ver también:</p>
+<ul>
+<li>Hyrum's Law</li>
+</ul>
+<p>Ejemplos reales:</p>
+<ul>
+<li>Arranque lento de Photoshop: un problema que encontré en el pasado. Photoshop tardaba en arrancar, a veces varios minutos. Al parecer, el problema era que al arrancar leía cierta información sobre la impresora predeterminada actual. Sin embargo, si esa impresora era en realidad una impresora de red, esto podía tardar muchísimo. La <em>abstracción</em> de presentar al sistema una impresora de red como si fuera una impresora local causaba un problema a los usuarios con mala conectividad.</li>
+</ul>
+<h3>The Law of the Instrument</h3>
+<p><a href="https://en.wikipedia.org/wiki/Law_of_the_instrument">The Law of the Instrument en Wikipedia</a></p>
+<blockquote>
+<p>La llamo the law of the instrument, y puede formularse así: dale un martillo a un niño pequeño y descubrirá que todo lo que encuentra necesita martillazos.</p>
+<p><em>Abraham Kaplan</em></p>
+<p>Si todo lo que tienes es un martillo, todo parece un clavo.</p>
+<p><em>Abraham Maslow</em></p>
+</blockquote>
+<p>En el contexto de la programación, esta ley sugiere que las personas tienden a usar las herramientas que les son familiares, en lugar de la mejor herramienta posible. Esta dependencia excesiva de una herramienta familiar es un anti-pattern conocido como «the golden hammer».</p>
+<p>Ver también:</p>
+<ul>
+<li><a href="https://web.archive.org/web/20210224172007/https://josemdev.com/avoiding-the-law-of-the-instrument/">Avoiding the law of the instrument</a></li>
+<li><a href="https://archive.org/details/antipatternsrefa0000unse/page/111/mode/2up">Anti-Pattern - The Golden Hammer</a></li>
+</ul>
+<h3>The Law of Triviality</h3>
+<p><a href="https://en.wikipedia.org/wiki/Law_of_triviality">The Law of Triviality en Wikipedia</a></p>
+<p>Esta ley sugiere que los grupos dedicarán mucho más tiempo y atención a cuestiones triviales o cosméticas que a las serias y sustanciales.</p>
+<p>El ejemplo ficticio habitual es el de un comité que aprueba los planos de una central nuclear y que pasa la mayor parte del tiempo discutiendo la estructura del bike shed, en lugar del diseño, mucho más importante, de la propia central. Puede ser difícil aportar algo valioso en discusiones sobre temas muy amplios y complejos sin un alto grado de conocimiento o preparación en la materia. Sin embargo, la gente quiere que se la vea aportando algo valioso. De ahí la tendencia a dedicar demasiado tiempo a detalles pequeños, sobre los que es fácil razonar, pero que no necesariamente tienen especial importancia.</p>
+<p>El ejemplo ficticio anterior dio lugar al uso del término «Bike Shedding» como expresión para perder el tiempo en detalles triviales. Un término relacionado es «<a href="https://en.wiktionary.org/wiki/yak_shaving">Yak Shaving</a>», que denota una actividad aparentemente irrelevante que forma parte de una larga cadena de requisitos previos para la tarea principal.</p>
+<h3>The Unix Philosophy</h3>
+<p><a href="https://en.wikipedia.org/wiki/Unix_philosophy">The Unix Philosophy en Wikipedia</a></p>
+<p>The Unix Philosophy sostiene que los componentes de software deben ser pequeños y estar enfocados en hacer bien una cosa concreta. Esto puede facilitar la construcción de sistemas componiendo unidades pequeñas, simples y bien definidas, en lugar de usar programas grandes, complejos y de propósito múltiple.</p>
+<p>Las prácticas modernas como la «Microservice Architecture» pueden verse como una aplicación de esta ley, en la que los servicios son pequeños, enfocados y hacen una cosa concreta, lo que permite componer comportamientos complejos a partir de bloques simples.</p>
+<h3>The Scout Rule</h3>
+<p><a href="https://www.oreilly.com/library/view/97-things-every/9780596809515/ch08.html">The Scout Rule en O'Reilly</a></p>
+<blockquote>
+<p>Deja siempre el código mejor de lo que lo encontraste.</p>
+<p>(Robert C. Martin (Uncle Bob))</p>
+</blockquote>
+<p>Basada en la «Scout Rule», que dice «deja siempre el campamento más limpio de lo que lo encontraste», The Scout Rule en programación es simplemente «deja siempre el código más limpio de lo que lo encontraste».</p>
+<p>Se presentó en el primer capítulo del libro <a href="https://www.goodreads.com/book/show/3735293-clean-code">Clean Code</a> de Bob Martin. La regla sugiere que los desarrolladores realicen un «optimistic refactoring», es decir, que se esfuercen por mejorar la calidad general del código cuando trabajan en él. Si ves un error, intenta corregirlo o limpiarlo. Sin embargo, al hacer cambios en código que parece incorrecto, vale la pena recordar Chesterton's Fence.</p>
+<p>Ver también:</p>
+<ul>
+<li>Lista de lecturas: Clean Code</li>
+<li>Chesterton's Fence</li>
+<li>The Broken Windows Theory</li>
+</ul>
+<p><a href="https://www.amazon.sg/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882">https://www.amazon.sg/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882</a></p>
+<h3>The Second-System Effect</h3>
+<p><a href="https://en.wikipedia.org/wiki/Second-system_effect">The Second-System Effect en Wikipedia</a></p>
+<p><a href="https://pages.cs.wisc.edu/~param/quotes/man-month.html">The Second-System Effect en <em>The Mythical Man-Month</em></a></p>
+<blockquote>
+<p>El segundo es el sistema más peligroso que un hombre diseña jamás.</p>
+<p>(Frederick P. Brooks Jr.)</p>
+</blockquote>
+<p>The Second-System Effect describe la tendencia a que un primer sistema exitoso vaya seguido de un segundo sistema over-engineered o bloated. Frederick P. Brooks Jr. introdujo la expresión en <em>The Mythical Man-Month</em>, donde argumentó que un primer sistema suele construirse de forma conservadora porque sus diseñadores todavía están aprendiendo y avanzan con moderación.</p>
+<p>Tras ese éxito inicial, las ideas postergadas y la mayor confianza pueden hacer que el segundo sistema sea más ambicioso. Esto es relevante para las reescrituras, los grandes proyectos de versión 2 y las reconstrucciones de plataformas: un sistema de reemplazo puede ser útil cuando la primera versión le ha enseñado al equipo cuál es el problema real, pero también puede volverse más difícil de construir, entender y mantener si intenta resolver a la vez demasiadas necesidades futuras especulativas.</p>
+<p>Ver también:</p>
+<ul>
+<li>Brooks' Law</li>
+<li>Gall's Law</li>
+<li>The KISS principle</li>
+<li>YAGNI</li>
+</ul>
+<p>Ejemplos reales:</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/OS/360">OS/360</a>: Brooks usó el OS/360 de IBM como ejemplo clave del Second-System Effect en <em>The Mythical Man-Month</em>, contrastando su ambicioso alcance con los sistemas operativos anteriores y más simples de IBM.</li>
+</ul>
+<h3>The Spotify Model</h3>
+<p><a href="https://labs.spotify.com/2014/03/27/spotify-engineering-culture-part-1/">The Spotify Model en Spotify Labs</a></p>
+<p>The Spotify Model es un enfoque de la estructura de equipos y de la organización que ha popularizado Spotify. En este modelo, los equipos se organizan en torno a features, en lugar de tecnologías.</p>
+<p>The Spotify Model también populariza los conceptos de Tribes, Guilds y Chapters, que son otros componentes de su estructura organizativa.</p>
+<p>Miembros de la organización han explicado que el significado real de estos grupos cambia, evoluciona y es un experimento en curso. El hecho de que el modelo sea un <em>proceso en movimiento</em>, y no un modelo fijo, sigue dando lugar a interpretaciones diversas de la estructura, que pueden basarse en presentaciones de empleados en conferencias. Esto significa que terceros pueden «reempaquetar» «instantáneas» como una <em>estructura fija</em>, y se pierde el hecho de que el modelo es dinámico.</p>
+<h3>The Two Pizza Rule</h3>
+<blockquote>
+<p>Si no puedes alimentar a un equipo con dos pizzas, es demasiado grande.</p>
+<p>(Jeff Bezos)</p>
+</blockquote>
+<p>Esta regla sugiere que, sin importar el tamaño de la empresa, los equipos deben ser lo bastante pequeños como para alimentarse con dos pizzas. Atribuida a Jeff Bezos y a Amazon, esta creencia sugiere que los equipos grandes son inherentemente ineficientes. Esto se apoya en que, a medida que el tamaño del equipo aumenta linealmente, los vínculos entre las personas aumentan cuadráticamente; por lo tanto, el costo de coordinación y comunicación también crece cuadráticamente. Si este costo de coordinación es esencialmente overhead, entonces deben preferirse los equipos más pequeños.</p>
+<p>El número de vínculos entre personas puede expresarse como <code>n(n-1)/2</code>, donde n = número de personas.</p>
+<p>El <a href="https://github.com/dwmkerr/hacker-laws/blob/main/images/complete-graph.svg">diagrama original</a> muestra un grafo completo de siete nodos, con un vínculo entre cada par de personas.</p>
+<h3>Twyman's law</h3>
+<p><a href="https://en.wikipedia.org/wiki/Twyman%27s_law">Twyman's Law en Wikipedia</a></p>
+<blockquote>
+<p>Cuanto más inusuales o interesantes son los datos, más probable es que sean el resultado de un error de uno u otro tipo.</p>
+</blockquote>
+<p>Esta ley sugiere que, cuando hay datos particularmente inusuales, es más probable que sean el resultado de errores o de manipulación. Por ejemplo, si un conjunto de datos de resultados de salto de longitud de un evento deportivo mostrara un valor máximo de 20 metros (más del doble del récord mundial), es más probable que se deba a un error (como registrar un valor en pies en lugar de metros) que a un salto inusualmente largo. En este caso también es más probable que los resultados hayan sido manipulados.</p>
+<p>Ver también:</p>
+<ul>
+<li>Sagan Standard</li>
+</ul>
+<h3>Wadler's Law</h3>
+<p><a href="https://wiki.haskell.org/Wadler's_Law">Wadler's Law en wiki.haskell.org</a></p>
+<blockquote>
+<p>En cualquier diseño de lenguaje, el tiempo total dedicado a discutir una característica de esta lista es proporcional a dos elevado a la potencia de su posición.</p>
+<ol>
+<li>Semántica</li>
+<li>Sintaxis</li>
+<li>Sintaxis léxica</li>
+<li>Sintaxis léxica de los comentarios</li>
+</ol>
+<p>(En resumen, por cada hora dedicada a la semántica, se dedicarán 8 horas a la sintaxis de los comentarios).</p>
+</blockquote>
+<p>De forma similar a The Law of Triviality, Wadler's Law afirma que, al diseñar un lenguaje, el tiempo dedicado a las estructuras del lenguaje es desproporcionadamente alto en comparación con la importancia de esas características.</p>
+<p>Ver también:</p>
+<ul>
+<li>The Law of Triviality</li>
+</ul>
+<h3>Wheaton's Law</h3>
+<p><a href="http://www.wheatonslaw.com/">El enlace</a></p>
+<p><a href="https://dontbeadickday.com/">El día oficial</a></p>
+<blockquote>
+<p>No seas un imbécil.</p>
+<p><em>Wil Wheaton</em></p>
+</blockquote>
+<p>Acuñada por Wil Wheaton (Star Trek: The Next Generation, The Big Bang Theory), esta ley simple, concisa y poderosa busca aumentar la armonía y el respeto dentro de una organización profesional. Puede aplicarse al hablar con compañeros de trabajo, al hacer revisiones de código, al rebatir otros puntos de vista, al criticar y, en general, en la mayoría de las interacciones profesionales entre personas.</p>
+<h2>Principios</h2>
+<p>Los principios suelen ser, por lo general, pautas relacionadas con el diseño.</p>
+<h3>All Models Are Wrong (George Box's Law)</h3>
+<p><a href="https://en.wikipedia.org/wiki/All_models_are_wrong">All Models Are Wrong en Wikipedia</a></p>
+<blockquote>
+<p>Todos los modelos están equivocados, pero algunos son útiles.</p>
+<p><em>George Box</em></p>
+</blockquote>
+<p>Este principio sugiere que todos los modelos de sistemas tienen defectos, pero que, mientras no sean <em>demasiado</em> defectuosos, pueden ser útiles. Tiene sus raíces en la estadística, pero se aplica también a los modelos científicos y computacionales.</p>
+<p>Un requisito fundamental de la mayoría del software es modelar algún tipo de sistema. Sin importar si el sistema que se modela es una red de computadoras, una biblioteca, un grafo de conexiones sociales o cualquier otro tipo de sistema, quien lo diseña tendrá que decidir el nivel de detalle adecuado del modelo. El exceso de detalle puede generar demasiada complejidad; muy poco detalle puede impedir que el modelo sea funcional.</p>
+<p>Ver también:</p>
+<ul>
+<li>The Law of Leaky Abstractions</li>
+</ul>
+<h3>Chesterton's Fence</h3>
+<p><a href="https://en.wikipedia.org/wiki/Wikipedia:Chesterton%27s_fence">Chesterton's Fence en Wikipedia</a></p>
+<blockquote>
+<p>No deberían hacerse reformas hasta comprender el razonamiento detrás del estado de cosas existente.</p>
+</blockquote>
+<p>Este principio es relevante en la ingeniería de software al eliminar technical debt. Cada línea de un programa la escribió originalmente alguien por alguna razón. Chesterton's Fence sugiere intentar comprender por completo el contexto y el significado del código antes de cambiarlo o eliminarlo, aunque a primera vista parezca redundante o incorrecto.</p>
+<p>El nombre de este principio proviene de una historia de <a href="https://en.wikipedia.org/wiki/G._K._Chesterton">G.K. Chesterton</a>. Un hombre se encuentra con una valla que atraviesa la mitad del camino. Se queja ante el alcalde de que esa valla inútil estorba y pide quitarla. El alcalde le pregunta por qué está allí la valla. Cuando el hombre responde que no lo sabe, el alcalde le dice: «Si no sabes para qué sirve, ciertamente no te dejaré quitarla. Ve y averigua para qué sirve, y entonces quizá te deje destruirla».</p>
+<h3>Kerckhoffs's principle</h3>
+<p><a href="https://en.wikipedia.org/wiki/Kerckhoffs%27s_principle">Kerckhoffs's principle en Wikipedia</a></p>
+<blockquote>
+<p>«...diseña tu sistema suponiendo que tus adversarios lo conocen en detalle».</p>
+<p><em>Formulación de Steven M. Bellovin de Kerckhoff's Principle</em></p>
+</blockquote>
+<p>Este principio de la criptografía fue un axioma creado por el criptógrafo Auguste Kerckhoffs. Afirmó que un criptosistema debe ser seguro aunque todo lo relativo al sistema, excepto la clave, sea de conocimiento público. No debe confundirse con la <em>«security through obscurity»</em>.</p>
+<p>El estándar de referencia para cualquier sistema que guarde secretos es que los detalles de implementación puedan distribuirse públicamente sin sacrificar ni comprometer la seguridad de dicho sistema.</p>
+<p>La historia de la criptografía ha demostrado que la discusión y el análisis abiertos de los sistemas criptográficos conducen a sistemas mejores y más seguros, ya que los investigadores pueden buscar y exponer posibles vulnerabilidades.</p>
+<p>Ver también:</p>
+<ul>
+<li>Shannon's Maxim</li>
+</ul>
+<h3>The Dead Sea Effect</h3>
+<p><a href="http://brucefwebster.com/2008/04/11/the-wetware-crisis-the-dead-sea-effect/">The Dead Sea Effect, en el blog de Bruce F. Webster</a></p>
+<blockquote>
+<p>«... [L]os ingenieros de TI más talentosos y eficaces son los que tienen más probabilidades de irse, de evaporarse ... [quienes tienden a] quedarse [son] el “residuo”: los ingenieros de TI menos talentosos y eficaces».</p>
+<p><em>Bruce F. Webster</em></p>
+</blockquote>
+<p>El «Dead Sea Effect» sugiere que, en cualquier organización, las habilidades, el talento o la eficacia de los ingenieros suelen ser inversamente proporcionales a su tiempo en la empresa.</p>
+<p>Por lo general, a los ingenieros muy cualificados les resulta fácil conseguir empleo en otro lugar y son los primeros en hacerlo. Los ingenieros con habilidades obsoletas o débiles tienden a quedarse en la empresa, porque les resulta difícil encontrar empleo en otra parte. Esto se acentúa especialmente si han obtenido aumentos de sueldo graduales durante su tiempo en la empresa, ya que puede ser complicado conseguir una remuneración equivalente en otro lugar.</p>
+<h3>The Dilbert Principle</h3>
+<p><a href="https://en.wikipedia.org/wiki/Dilbert_principle">The Dilbert Principle en Wikipedia</a></p>
+<blockquote>
+<p>Las empresas tienden a ascender sistemáticamente a los empleados incompetentes a puestos de gerencia para sacarlos del flujo de trabajo.</p>
+<p><em>Scott Adams</em></p>
+</blockquote>
+<p>El Dilbert Principle, un concepto de gestión desarrollado por Scott Adams (creador de la tira cómica Dilbert), está inspirado en The Peter Principle. Según el Dilbert Principle, los empleados que nunca fueron competentes son ascendidos a la gerencia para limitar el daño que pueden causar. Adams explicó el principio por primera vez en un artículo de 1995 en el Wall Street Journal y lo amplió en su libro de negocios de 1996, The Dilbert Principle.</p>
+<p>Ver también:</p>
+<ul>
+<li>The Peter Principle</li>
+<li>Putt's Law</li>
+</ul>
+<h3>The Pareto Principle (The 80/20 Rule)</h3>
+<p><a href="https://en.wikipedia.org/wiki/Pareto_principle">The Pareto Principle en Wikipedia</a></p>
+<blockquote>
+<p>La mayoría de las cosas en la vida no se distribuyen de manera uniforme.</p>
+</blockquote>
+<p>The Pareto Principle sugiere que, en algunos casos, la mayoría de los resultados proviene de una minoría de las entradas:</p>
+<ul>
+<li>El 80% de cierto software puede escribirse en el 20% del tiempo total asignado (a la inversa, el 20% más difícil del código ocupa el 80% del tiempo).</li>
+<li>El 20% del esfuerzo produce el 80% del resultado.</li>
+<li>El 20% del trabajo genera el 80% de los ingresos.</li>
+<li>El 20% de los bugs causa el 80% de los fallos.</li>
+<li>El 20% de las funcionalidades concentra el 80% del uso.</li>
+</ul>
+<p>En la década de 1940, el ingeniero rumano-estadounidense Dr. Joseph Juran, a quien se considera ampliamente el padre del control de calidad, <a href="https://en.wikipedia.org/wiki/Joseph_M._Juran">comenzó a aplicar el Pareto principle a los problemas de calidad</a>.</p>
+<p>Este principio también se conoce como: The 80/20 Rule, The Law of the Vital Few y The Principle of Factor Sparsity.</p>
+<p>Ejemplos reales:</p>
+<ul>
+<li>En 2002, Microsoft informó que, al corregir el 20% de los bugs más reportados, se eliminaría el 80% de los errores y fallos relacionados en Windows y Office (<a href="https://www.crn.com/news/security/18821726/microsofts-ceo-80-20-rule-applies-to-bugs-not-just-features.htm">Referencia</a>).</li>
+</ul>
+<h3>The Shirky Principle</h3>
+<p><a href="https://kk.org/thetechnium/the-shirky-prin/">Explicación de The Shirky Principle</a></p>
+<blockquote>
+<p>Las instituciones intentarán preservar el problema del cual son la solución.</p>
+<p><em>Clay Shirky</em></p>
+</blockquote>
+<p>The Shirky Principle sugiere que las soluciones complejas (una empresa, una industria o una tecnología) pueden llegar a enfocarse tanto en el problema que resuelven que, sin querer, perpetúan el problema mismo. Esto puede ser deliberado (una empresa que se esfuerza por encontrar nuevos matices de un problema que justifiquen seguir desarrollando una solución) o involuntario (no poder o no querer aceptar o construir una solución que resuelva el problema por completo o lo vuelva innecesario).</p>
+<p>Relacionado con:</p>
+<ul>
+<li>La famosa frase de Upton Sinclair: <em>«¡Es difícil lograr que un hombre entienda algo cuando su salario depende de que no lo entienda!»</em></li>
+<li><em>The Innovator's Dilemma</em>, de Clay Christensen</li>
+</ul>
+<p>Ver también:</p>
+<ul>
+<li>Pareto Principle</li>
+</ul>
+<h3>The Stochastic Parrot</h3>
+<p><a href="https://dl.acm.org/doi/10.1145/3442188.3445922">On the Dangers of Stochastic Parrots - Bender, Gebru, et al. (2021)</a></p>
+<blockquote>
+<p>Contrariamente a lo que puede parecer cuando observamos su salida, un modelo de lenguaje es un sistema que ensambla al azar secuencias de formas lingüísticas que ha observado en sus enormes datos de entrenamiento, según información probabilística sobre cómo se combinan, pero sin ninguna referencia al significado: un stochastic parrot.</p>
+<p><em>Emily M. Bender, Timnit Gebru, et al. (2021)</em></p>
+</blockquote>
+<p>El término sostiene que los Large Language Models (LLMs) producen secuencias de texto estadísticamente probables a partir de sus datos de entrenamiento, sin una comprensión genuina. En esencia, una salida que suena segura no es prueba de que sea correcta ni de que haya comprensión.</p>
+<p>Los modelos pueden «alucinar» (y lo hacen): producen salidas que suenan plausibles o afirman con seguridad cosas que son demostrablemente falsas. Esto no resta valor a estos modelos, pero pone de relieve características importantes que deben tenerse en cuenta al usarlos.</p>
+<p>Ver también:</p>
+<ul>
+<li>The Bitter Lesson</li>
+<li>All Models Are Wrong (George Box's Law)</li>
+</ul>
+<h3>The Peter Principle</h3>
+<p><a href="https://en.wikipedia.org/wiki/Peter_principle">The Peter Principle en Wikipedia</a></p>
+<blockquote>
+<p>En una jerarquía, las personas tienden a ascender hasta su «nivel de incompetencia».</p>
+<p><em>Laurence J. Peter</em></p>
+</blockquote>
+<p>El Peter Principle, un concepto de gestión desarrollado por Laurence J. Peter, observa que las personas que hacen bien su trabajo son ascendidas hasta que alcanzan un nivel en el que ya no tienen éxito (su «nivel de incompetencia»). En ese punto, como tienen más antigüedad, es menos probable que se las saque de la organización (a menos que su desempeño sea espectacularmente malo) y seguirán ocupando un puesto para el que tienen pocas habilidades intrínsecas, ya que las habilidades originales que las llevaron al éxito no son necesariamente las que requieren sus nuevos puestos.</p>
+<p>Esto es de particular interés para los ingenieros, que al principio empiezan en puestos profundamente técnicos, pero a menudo siguen una carrera que los lleva a <em>gestionar</em> a otros ingenieros, lo que requiere un conjunto de habilidades fundamentalmente distinto.</p>
+<p>Ver también:</p>
+<ul>
+<li>The Dilbert Principle</li>
+<li>Putt's Law</li>
+</ul>
+<h3>The Robustness Principle (Postel's Law)</h3>
+<p><a href="https://en.wikipedia.org/wiki/Robustness_principle">The Robustness Principle en Wikipedia</a></p>
+<blockquote>
+<p>Sé conservador en lo que haces y liberal en lo que aceptas de los demás.</p>
+</blockquote>
+<p>Este principio, que se aplica a menudo en el desarrollo de aplicaciones de servidor, establece que lo que envías a otros debe ser tan mínimo y conforme como sea posible, pero que debes procurar admitir entradas no conformes si es posible procesarlas.</p>
+<p>El objetivo de este principio es construir sistemas robustos, capaces de manejar entradas mal formadas si aun así puede entenderse su intención. Sin embargo, aceptar entradas malformadas puede tener implicaciones de seguridad, sobre todo si el procesamiento de esas entradas no está bien probado. Eric Allman describe estas implicaciones y otros problemas en <a href="https://queue.acm.org/detail.cfm?id=1999945">The Robustness Principle Reconsidered</a>.</p>
+<p>Con el tiempo, admitir entradas no conformes puede socavar la capacidad de evolución de los protocolos, ya que quienes los implementan terminarán apoyándose en esta liberalidad para construir sus funcionalidades.</p>
+<p>Ver también:</p>
+<ul>
+<li>Hyrum's Law</li>
+</ul>
+<h3>SOLID</h3>
+<p>Es un acrónimo que se refiere a los cinco principios que siguen:</p>
+<p>Son principios clave de Object-Oriented Programming. Principios de diseño como estos deberían ayudar a los desarrolladores a construir sistemas más mantenibles.</p>
+<h3>The Single Responsibility Principle</h3>
+<p><a href="https://en.wikipedia.org/wiki/Single_responsibility_principle">The Single Responsibility Principle en Wikipedia</a></p>
+<blockquote>
+<p>Cada módulo o clase debe tener una single responsibility.</p>
+</blockquote>
+<p>El primero de los principios SOLID. Este principio sugiere que los módulos o clases deben hacer una cosa y solo una. En términos más prácticos, significa que un cambio único y pequeño en una funcionalidad de un programa debería requerir cambiar un solo componente. Por ejemplo, cambiar la forma en que se valida la complejidad de una contraseña debería requerir cambiar solo una parte del programa.</p>
+<p>En teoría, esto debería hacer que el código sea más robusto y más fácil de cambiar. Saber que el componente que se cambia tiene una single responsibility significa que <em>probar</em> ese cambio debería ser más fácil. Siguiendo el ejemplo anterior, cambiar el componente de complejidad de contraseñas solo debería poder afectar a las funcionalidades relacionadas con la complejidad de contraseñas. Puede ser mucho más difícil razonar sobre el impacto de un cambio en un componente que tiene muchas responsabilidades.</p>
+<p>Ver también:</p>
+<ul>
+<li>Object-Oriented Programming</li>
+<li>SOLID</li>
+</ul>
+<h3>The Open/Closed Principle</h3>
+<p><a href="https://en.wikipedia.org/wiki/Open%E2%80%93closed_principle">The Open/Closed Principle en Wikipedia</a></p>
+<blockquote>
+<p>Las entidades deben estar abiertas a la extensión y cerradas a la modificación.</p>
+</blockquote>
+<p>El segundo de los principios SOLID. Este principio establece que el comportamiento de las entidades (que pueden ser clases, módulos, funciones, etc.) debe poder <em>extenderse</em>, pero que su comportamiento <em>existente</em> no debe poder modificarse.</p>
+<p>Como ejemplo hipotético, imagina un módulo capaz de convertir un documento Markdown en HTML. Ahora imagina que se añade una nueva sintaxis a la especificación de Markdown que admite ecuaciones matemáticas. El módulo debería estar <em>abierto a la extensión</em> para implementar la nueva sintaxis matemática. Sin embargo, las implementaciones de la sintaxis existente (como párrafos, viñetas, etc.) deberían estar <em>cerradas a la modificación</em>. Ya funcionan; no queremos que nadie las cambie.</p>
+<p>Este principio tiene especial relevancia en object-oriented programming, donde podemos diseñar objetos fáciles de extender, pero evitaríamos diseñar objetos cuyo comportamiento existente pueda cambiarse de formas inesperadas.</p>
+<p>Ver también:</p>
+<ul>
+<li>Object-Oriented Programming</li>
+<li>SOLID</li>
+</ul>
+<h3>The Liskov Substitution Principle</h3>
+<p><a href="https://en.wikipedia.org/wiki/Liskov_substitution_principle">The Liskov Substitution Principle en Wikipedia</a></p>
+<blockquote>
+<p>Debe ser posible reemplazar un tipo por un subtype sin romper el sistema.</p>
+</blockquote>
+<p>El tercero de los principios SOLID. Este principio establece que, si un componente depende de un tipo, debe poder usar subtypes de ese tipo sin que el sistema falle y sin tener que conocer los detalles de cuál es ese subtype.</p>
+<p>Por ejemplo, imagina que tenemos un método que lee un documento XML desde una estructura que representa un archivo. Si el método usa un tipo base «archivo», cualquier cosa que derive de «archivo» debería poder usarse en la función. Si «archivo» admite desplazarse hacia atrás, y el parser de XML usa esa función, pero el tipo derivado «archivo de red» falla al intentar desplazarse hacia atrás, entonces «archivo de red» estaría violando el principio.</p>
+<p>Este principio tiene especial relevancia en object-oriented programming, donde las jerarquías de tipos deben modelarse con cuidado para no confundir a los usuarios de un sistema.</p>
+<p>Ver también:</p>
+<ul>
+<li>Object-Oriented Programming</li>
+<li>SOLID</li>
+</ul>
+<h3>The Interface Segregation Principle</h3>
+<p><a href="https://en.wikipedia.org/wiki/Interface_segregation_principle">The Interface Segregation Principle en Wikipedia</a></p>
+<blockquote>
+<p>Ningún cliente debe verse obligado a depender de métodos que no usa.</p>
+</blockquote>
+<p>El cuarto de los principios SOLID. Este principio establece que los consumidores de un componente no deben depender de funciones de ese componente que en realidad no usan.</p>
+<p>Por ejemplo, imagina que tenemos un método que lee un documento XML desde una estructura que representa un archivo. Solo necesita leer bytes y moverse hacia adelante o hacia atrás en el archivo. Si hay que actualizar este método porque cambia una característica no relacionada de la estructura de archivo (como una actualización del modelo de permisos que representa la seguridad del archivo), entonces se ha violado el principio. Sería mejor que el archivo implementara una interface «seekable-stream» y que el lector de XML la usara.</p>
+<p>Este principio tiene especial relevancia en object-oriented programming, donde las interfaces, las jerarquías y los tipos abstractos se usan para minimizar el coupling entre distintos componentes. El duck typing es una metodología que impone este principio al eliminar las interfaces explícitas.</p>
+<p>Ver también:</p>
+<ul>
+<li>Object-Oriented Programming</li>
+<li>SOLID</li>
+<li>Duck Typing</li>
+<li>Decoupling</li>
+</ul>
+<h3>The Dependency Inversion Principle</h3>
+<p><a href="https://en.wikipedia.org/wiki/Dependency_inversion_principle">The Dependency Inversion Principle en Wikipedia</a></p>
+<blockquote>
+<p>Los módulos de alto nivel no deben depender de implementaciones de bajo nivel.</p>
+</blockquote>
+<p>El quinto de los principios SOLID. Este principio establece que los componentes orquestadores de más alto nivel no deberían tener que conocer los detalles de sus dependencias.</p>
+<p>Por ejemplo, imagina que tenemos un programa que lee metadatos de un sitio web. Supondríamos que el componente principal tendría que conocer un componente para descargar el contenido de la página web y luego un componente capaz de leer los metadatos. Si tuviéramos en cuenta la dependency inversion, el componente principal dependería solo de un componente abstracto capaz de obtener datos en bytes y luego de un componente abstracto capaz de leer metadatos desde un flujo de bytes. El componente principal no sabría nada de TCP/IP, HTTP, HTML, etc.</p>
+<p>Este principio es complejo, ya que puede parecer que «invierte» las dependencias esperadas de un sistema (de ahí su nombre). En la práctica, también significa que un componente orquestador separado debe asegurarse de que se usen las implementaciones correctas de los tipos abstractos (por ejemplo, en el caso anterior, <em>algo</em> debe seguir proporcionando al componente lector de metadatos un descargador de archivos HTTP y un lector de etiquetas meta HTML). Esto conecta con patrones como Inversion of Control y Dependency Injection.</p>
+<p>Ver también:</p>
+<ul>
+<li>Object-Oriented Programming</li>
+<li>SOLID</li>
+<li>Inversion of Control</li>
+<li>Dependency Injection</li>
+</ul>
+<h3>The DRY Principle</h3>
+<p><a href="https://en.wikipedia.org/wiki/Don%27t_repeat_yourself">The DRY Principle en Wikipedia</a></p>
+<blockquote>
+<p>Cada pieza de conocimiento debe tener una representación única, inequívoca y autorizada dentro de un sistema.</p>
+</blockquote>
+<p>DRY es el acrónimo de <em>Don't Repeat Yourself</em>. Este principio busca ayudar a los desarrolladores a reducir la repetición de código y mantener la información en un único lugar, y fue citado en 1999 por Andrew Hunt y Dave Thomas en el libro <a href="https://en.wikipedia.org/wiki/The_Pragmatic_Programmer">The Pragmatic Programmer</a>.</p>
+<blockquote>
+<p>Lo opuesto a DRY sería <em>WET</em> (<em>Write Everything Twice</em> o <em>We Enjoy Typing</em>).</p>
+</blockquote>
+<p>En la práctica, si tienes la misma información en dos (o más) lugares distintos, puedes aplicar DRY para fusionarlos en uno solo y reutilizarlo donde quieras o necesites.</p>
+<p>Ver también:</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/The_Pragmatic_Programmer">The Pragmatic Programmer</a></li>
+</ul>
+<h3>The KISS principle</h3>
+<p><a href="https://en.wikipedia.org/wiki/KISS_principle">KISS en Wikipedia</a></p>
+<blockquote>
+<p>Keep it simple, stupid</p>
+</blockquote>
+<p>The KISS principle establece que la mayoría de los sistemas funcionan mejor si se mantienen simples en lugar de complicarlos; por lo tanto, la simplicidad debe ser un objetivo clave del diseño, y debe evitarse la complejidad innecesaria. La frase, que se originó en la Armada de los Estados Unidos en 1960, se ha asociado con el ingeniero aeronáutico Kelly Johnson.</p>
+<p>El mejor ejemplo del principio es la historia de Johnson entregando a un equipo de ingenieros de diseño un puñado de herramientas, con el desafío de que el avión a reacción que estaban diseñando debía poder repararlo un mecánico promedio en el campo, en condiciones de combate y solo con esas herramientas. Por eso, «stupid» se refiere a la relación entre la forma en que se rompen las cosas y la sofisticación de las herramientas disponibles para repararlas, no a las capacidades de los propios ingenieros.</p>
+<p>Ver también:</p>
+<ul>
+<li>Gall's Law</li>
+</ul>
+<h3>YAGNI</h3>
+<p><a href="https://en.wikipedia.org/wiki/You_ain%27t_gonna_need_it">YAGNI en Wikipedia</a></p>
+<blockquote>
+<p>Implementa siempre las cosas cuando realmente las necesites, nunca cuando solo prevés que las vas a necesitar.</p>
+<p>(<a href="https://twitter.com/RonJeffries">Ron Jeffries</a>) (cofundador de XP y autor del libro «Extreme Programming Installed»)</p>
+</blockquote>
+<p>Este principio de <em>Extreme Programming</em> (XP) sugiere que los desarrolladores solo deben implementar la funcionalidad necesaria para los requisitos inmediatos y evitar intentar predecir el futuro implementando funcionalidad que podría necesitarse más adelante.</p>
+<p>Seguir este principio debería reducir la cantidad de código sin usar en el codebase y evitar que se desperdicien tiempo y esfuerzo en funcionalidad que no aporta valor.</p>
+<p>Ver también:</p>
+<ul>
+<li>Lista de lecturas: Extreme Programming Installed</li>
+</ul>
+<h3>The Fallacies of Distributed Computing</h3>
+<p><a href="https://en.wikipedia.org/wiki/Fallacies_of_distributed_computing">The Fallacies of Distributed Computing en Wikipedia</a></p>
+<p>También conocidas como <em>Fallacies of Networked Computing</em>, las falacias son una lista de conjeturas (o creencias) sobre distributed computing que pueden provocar fallos en el desarrollo de software. Las suposiciones son:</p>
+<ul>
+<li>La red es confiable.</li>
+<li>La latencia es cero.</li>
+<li>El ancho de banda es infinito.</li>
+<li>La red es segura.</li>
+<li>La topología no cambia.</li>
+<li>Hay un solo administrador.</li>
+<li>El costo de transporte es cero.</li>
+<li>La red es homogénea.</li>
+</ul>
+<p>Los cuatro primeros elementos los enumeraron <a href="https://en.wikipedia.org/wiki/Bill_Joy">Bill Joy</a> y <a href="https://twitter.com/aka_pugs">Tom Lyon</a> alrededor de 1991, y <a href="https://en.wikipedia.org/wiki/James_Gosling">James Gosling</a> fue el primero en clasificarlos como las «Fallacies of Networked Computing». <a href="https://en.wikipedia.org/wiki/L._Peter_Deutsch">L. Peter Deutsch</a> añadió la quinta, la sexta y la séptima falacias. A finales de los años noventa, Gosling añadió la octava.</p>
+<p>El grupo se inspiró en lo que ocurría en esa época dentro de <a href="https://en.wikipedia.org/wiki/Sun_Microsystems">Sun Microsystems</a>.</p>
+<p>Estas falacias deben considerarse con cuidado al diseñar código resiliente; dar por cierta cualquiera de ellas puede conducir a una lógica defectuosa que no afronta las realidades y complejidades de los sistemas distribuidos.</p>
+<p>Ver también:</p>
+<ul>
+<li><a href="https://medium.com/baseds/foraging-for-the-fallacies-of-distributed-computing-part-1-1b35c3b85b53">Foraging for the Fallacies of Distributed Computing (Part 1) - Vaidehi Joshi on Medium</a></li>
+</ul>
+<h3>The Principle of Least Astonishment</h3>
+<p><a href="https://en.wikipedia.org/wiki/Principle_of_least_astonishment">The Principle of Least Astonishment en Wikipedia</a></p>
+<blockquote>
+<p>Las personas son parte del sistema. El diseño debe corresponder con la experiencia, las expectativas y los modelos mentales del usuario.</p>
+<p>Frans Kaashoek</p>
+</blockquote>
+<p>Este principio propone que los sistemas y las interfaces se diseñen de manera que las características y la funcionalidad sean fáciles de descubrir y correspondan con las expectativas de los usuarios. Deben desaconsejarse las características que «sorprenden» a los usuarios en favor de aquellas sobre las que se puede razonar intuitivamente a partir de patrones y prácticas existentes.</p>
+<p>Hay muchos ejemplos en las interfaces de usuario, como el gesto de «deslizar hacia abajo» en una aplicación móvil para actualizar el contenido. Otro ejemplo serían las herramientas de línea de comandos, donde existen muchos estándares sobre cómo se nombran los parámetros, qué parámetros comunes deberían estar disponibles, etc.</p>
+<p>Ver también:</p>
+<ul>
+<li>Convention Over Configuration</li>
+</ul>
+<h2>Lista de lecturas</h2>
+<p>Si estos conceptos te han parecido interesantes, quizá disfrutes de los siguientes libros.</p>
+<ul>
+<li><a href="https://www.goodreads.com/book/show/3735293-clean-code">Clean Code - Robert C. Martin</a> - Uno de los libros más respetados sobre cómo escribir código limpio y mantenible.</li>
+<li><a href="https://www.goodreads.com/en/book/show/67834">Extreme Programming Installed - Ron Jeffries, Ann Anderson, Chet Hendrikson</a> - Cubre los principios fundamentales de Extreme Programming.</li>
+<li><a href="https://www.goodreads.com/book/show/24113.G_del_Escher_Bach">Gödel, Escher, Bach: An Eternal Golden Braid - Douglas R. Hofstadter.</a> - Un libro difícil de clasificar. Hofstadter's Law proviene de este libro.</li>
+<li><a href="https://www.goodreads.com/book/show/43713">Structure and Interpretation of Computer Programs - Harold Abelson, Gerald Jay Sussman, Julie Sussman</a> - Si estudiaste ciencias de la computación o ingeniería eléctrica en el MIT o en Cambridge, esta fue tu introducción a la programación. Muchos lo describen como un punto de inflexión en su vida.</li>
+<li><a href="https://en.wikipedia.org/wiki/The_Cathedral_and_the_Bazaar">The Cathedral and the Bazaar - Eric S. Raymond</a> - Una colección de ensayos sobre el código abierto. Este libro fue el origen de Linus's Law.</li>
+<li><a href="https://www.goodreads.com/book/show/85574.The_Dilbert_Principle">The Dilbert Principle - Scott Adams</a> - Una mirada cómica al mundo corporativo estadounidense, del autor que creó The Dilbert Principle.</li>
+<li><a href="https://www.goodreads.com/book/show/13629.The_Mythical_Man_Month">The Mythical Man Month - Frederick P. Brooks Jr.</a> - Un clásico de la ingeniería de software. Brooks' Law es un tema central del libro.</li>
+<li><a href="https://www.goodreads.com/book/show/890728.The_Peter_Principle">The Peter Principle - Lawrence J. Peter</a> - Otra mirada cómica a los desafíos de las grandes organizaciones y de la gestión de personas, origen de The Peter Principle.</li>
+</ul>
+<h2>Recursos en línea</h2>
+<p>Algunos recursos y lecturas útiles.</p>
+<ul>
+<li><a href="https://www.cbinsights.com/research/report/tech-laws-success-failure">CB Insights: 8 Laws Driving Success In Tech: Amazon's 2-Pizza Rule, The 80/20 Principle, &amp; More</a> - Un artículo interesante sobre algunas leyes que han tenido gran influencia en la tecnología.</li>
+</ul>
+<h2>Podcast</h2>
+<p>Hacker Laws apareció en <a href="https://changelog.com/podcast/403">The Changelog</a>; puedes escuchar el episodio del podcast en ese enlace.</p>
+                <div class="clear"></div>
+
+                <div class="info">
+                    <a href="https://gcca.github.io/2026/12/06/leyes-hacker/">posted at 14:20</a>
+                    &nbsp;&middot;&nbsp;<a href="https://gcca.github.io/category/semisc.html" rel="tag">SE.Misc</a>
+                    &nbsp;&middot;
+                    &nbsp;<a href="https://gcca.github.io/tag/software-engineering.html" class="tags">Software Engineering</a>
+                    &nbsp;<a href="https://gcca.github.io/tag/architecture.html" class="tags">architecture</a>
+                    &nbsp;<a href="https://gcca.github.io/tag/programming.html" class="tags">programming</a>
+                </div>
+            </article>            <h4 class="date">Nov 21, 2026</h4>
 
             <article class="post">
                 <h2 class="title">
@@ -719,191 +1672,6 @@ vhost-vsock
                     &nbsp;<a href="https://gcca.github.io/tag/linux.html" class="tags">Linux</a>
                     &nbsp;<a href="https://gcca.github.io/tag/c.html" class="tags">C</a>
                     &nbsp;<a href="https://gcca.github.io/tag/data-structures.html" class="tags">data structures</a>
-                </div>
-            </article>            <h4 class="date">Nov 15, 2026</h4>
-
-            <article class="post">
-                <h2 class="title">
-                    <a href="https://gcca.github.io/2026/11/15/la-media-no-dice-nada/" rel="bookmark" title="Permanent Link to &quot;La media no dice nada&quot;">La media no dice nada</a>
-                </h2>
-
-                
-                
-
-                <a class="thumbnail-link" href="https://gcca.github.io/2026/11/15/la-media-no-dice-nada/" aria-label="La media no dice nada">
-                    <img class="post-thumbnail" src="https://gcca.github.io/images/thumbnails/05.jpg" alt="" width="784" height="490" loading="lazy" decoding="async" />
-                </a>
-
-                <p>Imagina un panel de monitoreo con cuatro servicios. Al lado de cada nombre hay un único número: <strong>latencia media, 120 ms</strong>. Los cuatro tienen el mismo color verde, nadie recibe alertas y el informe semanal dice que «todo está estable».</p>
-<p>Sin embargo, en uno de ellos casi todas las peticiones tardan lo mismo; en otro, la mitad de los usuarios recibe respuesta en menos de 90 ms mientras que uno de cada cien espera más de medio segundo; en un tercero hay dos grupos de peticiones que no se parecen en nada, y en el cuarto, de vez en cuando, alguien espera varios segundos. El número es idéntico; la experiencia, no.</p>
-<p>En este artículo explico por qué la media es un resumen tan pobre para medir rendimiento, qué propiedades matemáticas la hacen frágil y qué conviene mirar en su lugar.</p>
-<h2 id="mismo-promedio">Mismo promedio, cuatro historias</h2>
-<p>Para el ejemplo generé 20 000 latencias sintéticas por servicio y las reescalé para que la media de cada uno fuera exactamente 120 ms:</p>
-<ul>
-<li><strong>A, simétrico:</strong> distribución normal con poca dispersión. Es lo que uno imagina cuando lee «120 ms».</li>
-<li><strong>B, sesgado:</strong> distribución log-normal, típica de tiempos de respuesta: muchas peticiones rápidas y una cola larga a la derecha.</li>
-<li><strong>C, bimodal:</strong> el 70 % de las peticiones se resuelve desde una caché (~50 ms) y el 30 % restante va al almacenamiento (~280 ms). Ninguna petición tarda 120 ms.</li>
-<li><strong>D, cola pesada:</strong> una distribución de Pareto desplazada. La mayoría es rápida, pero los valores extremos son mucho más grandes que en B.</li>
-</ul>
-<p><img alt="Cuatro histogramas de latencia con la misma media de 120 ms: uno simétrico y estrecho, uno sesgado a la derecha, uno con dos picos en 50 y 280 ms, y uno con cola larga; en cada uno se marcan la media y la mediana" src="https://gcca.github.io/static/year=2026/month=11/day=15/la_media_no_dice_nada/media-igual-histogramas.svg"></p>
-<p>La línea discontinua (la media) está en el mismo lugar en los cuatro paneles. La línea punteada (la mediana) no. En A coinciden; en B y D la mediana queda muy a la izquierda, porque la cola arrastra la media hacia la derecha; en C la media cae justo en el hueco entre los dos picos, donde no hay ninguna petición. <strong>La media puede describir un valor que nunca ocurre.</strong></p>
-<h2 id="que-resume-la-media">Qué resume realmente la media</h2>
-<p>Dada una muestra <span class="math">\(x_1, \dots, x_n\)</span>, la media es</p>
-<div class="math">$$
-\bar x = \frac{1}{n}\sum_{i=1}^{n} x_i.
-$$</div>
-<p>Una forma útil de entenderla es como la solución de un problema de optimización. Si buscamos el número <span class="math">\(c\)</span> que minimiza el error cuadrático total,</p>
-<div class="math">$$
-S_2(c) = \sum_{i=1}^{n} (x_i - c)^2,
-$$</div>
-<p>derivamos e igualamos a cero:</p>
-<div class="math">$$
-S_2'(c) = -2\sum_{i=1}^{n} (x_i - c) = 0 \quad\Longrightarrow\quad c = \frac{1}{n}\sum_{i=1}^{n} x_i = \bar x.
-$$</div>
-<p>En cambio, si minimizamos el error absoluto,</p>
-<div class="math">$$
-S_1(c) = \sum_{i=1}^{n} |x_i - c|,
-$$</div>
-<p>la (sub)derivada es <span class="math">\(S_1'(c) = \#\{x_i &lt; c\} - \#\{x_i &gt; c\}\)</span>, que se anula cuando hay tantos puntos a la izquierda de <span class="math">\(c\)</span> como a la derecha. Ese punto es la <strong>mediana</strong>.</p>
-<p>La diferencia está en el cuadrado. Un punto alejado a distancia <span class="math">\(d\)</span> aporta <span class="math">\(d^2\)</span> a <span class="math">\(S_2\)</span> pero solo <span class="math">\(d\)</span> a <span class="math">\(S_1\)</span>, de modo que la media «paga» muchísimo por acercarse a los valores extremos. Por eso la cola de B y D desplaza la media y apenas mueve la mediana.</p>
-<p>Un ejemplo concreto: 1000 peticiones que tardan 100 ms cada una tienen media y mediana de 100 ms. Si una sola de ellas cae en un <em>timeout</em> de 30 s, la mediana sigue en 100 ms, pero la media sube a</p>
-<div class="math">$$
-\frac{999 \cdot 100 + 30\,000}{1000} = 129.9 \text{ ms}.
-$$</div>
-<p>Una petición entre mil movió la media casi un 30 %. En estadística robusta esto se mide con el <strong>punto de ruptura</strong>: la fracción de datos que hay que corromper para llevar el estimador a un valor arbitrario. Para la media es <span class="math">\(1/n\)</span>, que tiende a 0; para la mediana es 50 %.</p>
-<p>La fragilidad también se nota al estimar con muestras pequeñas. Tomé 5000 muestras de 200 peticiones del servicio D y calculé en cada una la media y la mediana, divididas por su valor real:</p>
-<p><img alt="Dos histogramas de las estimaciones relativas al valor real: la mediana se concentra entre 0.9 y 1.13, mientras que la media se dispersa entre 0.85 y 1.23 y tiene una cola larga hacia la derecha" src="https://gcca.github.io/static/year=2026/month=11/day=15/la_media_no_dice_nada/bootstrap-media-mediana.svg"></p>
-<p>Con las mismas 200 peticiones, el 95 % de las medias cae entre 0.85 y 1.23 veces su valor real; el 95 % de las medianas, entre 0.90 y 1.13. El coeficiente de variación de la media (11 %) casi duplica el de la mediana (6 %), y la media tiene una cola a la derecha: cada cierto tiempo, una muestra que incluye un valor extremo produce un promedio muy inflado. Comparar dos promedios semanales de un servicio así es, en buena parte, comparar ruido.</p>
-<h2 id="percentiles">Percentiles y la cola</h2>
-<p>Si la media no sirve, ¿qué número usar? La respuesta honesta es que ninguno basta, pero los <strong>percentiles</strong> se acercan mucho más. El percentil <span class="math">\(q\)</span> es el valor por debajo del cual queda una fracción <span class="math">\(q\)</span> de las observaciones. Formalmente, a partir de la función de distribución empírica</p>
-<div class="math">$$
-\hat F_n(x) = \frac{1}{n}\,\#\{\, i : x_i \le x \,\},
-$$</div>
-<p>se define</p>
-<div class="math">$$
-Q(q) = \inf\{\, x : \hat F_n(x) \ge q \,\}.
-$$</div>
-<p>La mediana es <span class="math">\(Q(0.5)\)</span>, o <span class="math">\(p_{50}\)</span>. Para los cuatro servicios:</p>
-<table>
-<thead>
-<tr>
-<th>Servicio</th>
-<th style="text-align: right;">media</th>
-<th style="text-align: right;">p50</th>
-<th style="text-align: right;">p95</th>
-<th style="text-align: right;">p99</th>
-<th style="text-align: right;">p99.9</th>
-<th style="text-align: right;">máximo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>A · simétrico</td>
-<td style="text-align: right;">120</td>
-<td style="text-align: right;">120</td>
-<td style="text-align: right;">145</td>
-<td style="text-align: right;">155</td>
-<td style="text-align: right;">165</td>
-<td style="text-align: right;">176</td>
-</tr>
-<tr>
-<td>B · sesgado</td>
-<td style="text-align: right;">120</td>
-<td style="text-align: right;">88</td>
-<td style="text-align: right;">323</td>
-<td style="text-align: right;">563</td>
-<td style="text-align: right;">1019</td>
-<td style="text-align: right;">2882</td>
-</tr>
-<tr>
-<td>C · bimodal</td>
-<td style="text-align: right;">120</td>
-<td style="text-align: right;">54</td>
-<td style="text-align: right;">310</td>
-<td style="text-align: right;">335</td>
-<td style="text-align: right;">362</td>
-<td style="text-align: right;">390</td>
-</tr>
-<tr>
-<td>D · cola pesada</td>
-<td style="text-align: right;">120</td>
-<td style="text-align: right;">78</td>
-<td style="text-align: right;">322</td>
-<td style="text-align: right;">674</td>
-<td style="text-align: right;">1689</td>
-<td style="text-align: right;">7702</td>
-</tr>
-</tbody>
-</table>
-<p><em>(latencias en ms)</em></p>
-<p>Ahora sí aparecen las diferencias. En A el p99 apenas supera la media; en D es más de cinco veces la media y el p99.9 pasa de 1.6 s. B y D tienen p95 casi iguales, pero se separan en la cola extrema. C tiene la mediana más baja de todos y, aun así, casi un tercio de sus peticiones tarda más del doble de la media.</p>
-<p>La herramienta que muestra todos los percentiles a la vez es la propia <span class="math">\(\hat F_n\)</span>, la <strong>ECDF</strong> (<em>empirical cumulative distribution function</em>). Cada percentil se lee cortando la curva con una recta horizontal:</p>
-<p><img alt="Funciones de distribución empírica de los cuatro servicios, con líneas horizontales en p50, p95 y p99; la curva del servicio A sube de golpe cerca de 120 ms, la del C tiene un escalón plano entre 70 y 220 ms, y las de B y D se acercan a 1 muy lentamente" src="https://gcca.github.io/static/year=2026/month=11/day=15/la_media_no_dice_nada/ecdf-percentiles.svg"></p>
-<p>La ECDF tiene ventajas sobre el histograma: no depende de elegir el ancho de las barras, no suaviza nada y permite comparar varias distribuciones en un mismo gráfico. Algunas lecturas rápidas:</p>
-<ul>
-<li><strong>Una subida vertical</strong> significa que muchas peticiones tardan casi lo mismo (A).</li>
-<li><strong>Un tramo plano</strong> es un hueco: no hay peticiones con esas latencias (C, entre 70 y 220 ms). Casi siempre indica dos caminos distintos en el código.</li>
-<li><strong>Una curva que tarda en llegar a 1</strong> es una cola larga (B y D). Si dos curvas se cruzan, ninguna distribución es «mejor» en todos los percentiles.</li>
-</ul>
-<h2 id="comparar-versiones">Comparar dos versiones</h2>
-<p>El caso donde la media hace más daño es la comparación antes/después. Supongamos un despliegue que acelera el camino normal, pero hace que el 3 % de las peticiones caiga en un camino nuevo y lento. Con 8000 peticiones por versión:</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th style="text-align: right;">media</th>
-<th style="text-align: right;">p50</th>
-<th style="text-align: right;">p99</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>antes</td>
-<td style="text-align: right;">120 ms</td>
-<td style="text-align: right;">105 ms</td>
-<td style="text-align: right;">340 ms</td>
-</tr>
-<tr>
-<td>después</td>
-<td style="text-align: right;">101 ms</td>
-<td style="text-align: right;">80 ms</td>
-<td style="text-align: right;">646 ms</td>
-</tr>
-</tbody>
-</table>
-<p>Si solo se mira la media, el despliegue fue un éxito: <strong>19 ms menos</strong>. Pero el p99 casi se duplicó.</p>
-<p>Para no depender de un par de percentiles elegidos a mano, conviene graficar la diferencia percentil a percentil, <span class="math">\(\Delta(q) = Q_{\text{después}}(q) - Q_{\text{antes}}(q)\)</span>, para todo <span class="math">\(q\)</span>. Para saber qué parte de esa curva es ruido, repetí el cálculo sobre 400 remuestreos <em>bootstrap</em> (muestras con reemplazo del mismo tamaño) y sombreé el intervalo que contiene el 95 % central de los resultados:</p>
-<p><img alt="Diferencia de latencia entre la versión nueva y la anterior para cada percentil: negativa y decreciente hasta el percentil 96, con un mínimo cercano a −60 ms, y luego un salto brusco hasta unos +300 ms en el percentil 99; una línea horizontal marca la diferencia de medias de −19 ms" src="https://gcca.github.io/static/year=2026/month=11/day=15/la_media_no_dice_nada/diferencia-cuantiles.svg"></p>
-<p>La gráfica cuenta toda la historia en un vistazo: hasta el percentil 96 la versión nueva es más rápida, y la mejora crece con el percentil; por encima del 97, es cientos de milisegundos más lenta, y la banda deja claro que no es ruido. La diferencia de medias (−19 ms) es un promedio ponderado de ambos efectos que no describe a ningún usuario real.</p>
-<h2 id="fan-out">Fan-out: por qué la cola es lo que importa</h2>
-<p>Podría pensarse que el p99 es un detalle: solo afecta a una petición de cada cien. El problema es que, en un sistema distribuido, una petición del usuario rara vez toca un único servicio. Una página que se arma consultando <span class="math">\(n\)</span> servicios en paralelo tarda tanto como <strong>el más lento</strong> de ellos.</p>
-<p>Si cada servicio responde lento (por encima de su p99) con probabilidad <span class="math">\(p = 0.01\)</span>, y suponemos independencia, la probabilidad de que la petición completa sea lenta es</p>
-<div class="math">$$
-P(\text{lenta}) = 1 - P(\text{ninguno lento}) = 1 - (1 - p)^n.
-$$</div>
-<p>Con <span class="math">\(n = 10\)</span>, eso da <span class="math">\(1 - 0.99^{10} \approx 9.6\,\%\)</span>. Con <span class="math">\(n = 100\)</span>, <span class="math">\(1 - 0.99^{100} \approx 63\,\%\)</span>: el p99 de cada componente se convierte en la mediana del sistema.</p>
-<p><img alt="Probabilidad de que una petición sea lenta en función del número de servicios consultados: para p = 0.01 la curva sube a 10 % con 10 servicios y a 63 % con 100; para p = 0.001 crece mucho más despacio y llega a 18 % con 200" src="https://gcca.github.io/static/year=2026/month=11/day=15/la_media_no_dice_nada/fan-out.svg"></p>
-<p>Para <span class="math">\(p\)</span> pequeño, <span class="math">\(1-(1-p)^n \approx np\)</span> mientras <span class="math">\(np \ll 1\)</span>, así que la probabilidad crece casi linealmente con el número de dependencias. Bajar la cola de cada componente de <span class="math">\(p=0.01\)</span> a <span class="math">\(p=0.001\)</span> es lo que permite que la curva naranja se mantenga baja. Ninguna mejora de la media consigue eso.</p>
-<h2 id="medir-mejor">Medir mejor</h2>
-<p>Algunas reglas que aplico al medir latencias:</p>
-<ol>
-<li><strong>Guardar la distribución, no un resumen.</strong> Registrar histogramas (con <em>buckets</em> fijos o logarítmicos) o sketches de cuantiles, como el <em>t-digest</em>, en lugar de un promedio o un único percentil precalculado. A partir de la distribución se puede calcular cualquier cosa; a partir de un resumen, no.</li>
-<li><strong>Nunca promediar percentiles.</strong> El p99 de dos máquinas juntas <em>no</em> es el promedio de sus p99: si una atiende 900 peticiones y la otra 100, el promedio simple ignora esa diferencia y, aunque se pondere, los percentiles no se combinan linealmente. Lo correcto es sumar los histogramas y calcular el percentil sobre el resultado.</li>
-<li><strong>Reportar al menos p50, p95 y p99</strong>, y el p99.9 cuando haya tráfico suficiente. Con <span class="math">\(n\)</span> observaciones, el percentil <span class="math">\(q\)</span> se apoya en unas <span class="math">\(n(1-q)\)</span> de ellas: con 1000 peticiones, el p99.9 depende de un solo dato.</li>
-<li><strong>Indicar siempre el tamaño de muestra y la ventana de tiempo.</strong> Un p99 de 5 minutos y uno de 24 horas no son comparables.</li>
-<li><strong>Mirar la forma antes de resumir.</strong> Un histograma o una ECDF revelan en segundos la bimodalidad, los huecos y las colas que ningún número resume.</li>
-<li><strong>Comparar versiones con la distribución completa</strong>: una gráfica de <span class="math">\(\Delta(q)\)</span> con su banda de incertidumbre vale más que una tabla de medias.</li>
-</ol>
-<h2 id="cierre">Cierre</h2>
-<p>La media responde a una pregunta muy específica: si repartiéramos el tiempo total en partes iguales, ¿cuánto le tocaría a cada petición? Esa pregunta casi nunca es la que nos importa. Los usuarios no perciben el promedio; perciben <em>su</em> petición, y las peticiones que más recuerdan son las de la cola.</p>
-<p>La próxima vez que un panel muestre un único número verde, vale la pena preguntarse qué forma tiene la distribución que hay detrás. Cuatro servicios con 120 ms de media pueden ser cuatro sistemas completamente distintos.</p>
-                <div class="clear"></div>
-
-                <div class="info">
-                    <a href="https://gcca.github.io/2026/11/15/la-media-no-dice-nada/">posted at 01:36</a>
-                    &nbsp;&middot;&nbsp;<a href="https://gcca.github.io/category/mathstat.html" rel="tag">Math.Stat</a>
-                    &nbsp;&middot;
-                    &nbsp;<a href="https://gcca.github.io/tag/statistics.html" class="tags">Statistics</a>
                 </div>
             </article>
 

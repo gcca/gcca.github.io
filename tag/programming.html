@@ -51,7 +51,376 @@
             </a></h1></div>
     </header>
     <div id="wrapper">
-        <div id="content">            <h4 class="date">Dec 06, 2026</h4>
+        <div id="content">            <h4 class="date">Dec 24, 2026</h4>
+
+            <article class="post">
+                <h2 class="title">
+                    <a href="https://gcca.github.io/2026/12/24/algunas-molestias-de-cpp/" rel="bookmark" title="Permanent Link to &quot;Algunas molestias de C++&quot;">Algunas molestias de C++</a>
+                </h2>
+
+                
+                
+
+                <a class="thumbnail-link" href="https://gcca.github.io/2026/12/24/algunas-molestias-de-cpp/" aria-label="Algunas molestias de C++">
+                    <img class="post-thumbnail" src="https://gcca.github.io/images/thumbnails/02.jpg" alt="" width="720" height="356" loading="lazy" decoding="async" />
+                </a>
+
+                <p>Pregunta qué es lo más molesto de C++ y cada persona responderá algo distinto: los headers, los mensajes de error, el UB, los paquetes. Muchas de las respuestas tienen el mismo origen: el lenguaje mejoró sin poder cambiar lo que ya estaba. Estas son las molestias que más se repiten y lo que se puede hacer hoy con cada una.</p>
+<h2>1. Defaults al revés</h2>
+<p>En C++ la opción segura suele ser la que hay que escribir. Una variable es mutable salvo que se diga <code>const</code>, y un constructor de un argumento convierte de forma implícita salvo que se diga <code>explicit</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">Buffer</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Buffer</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
+<span class="p">};</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="n">Buffer</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
+
+<span class="n">send</span><span class="p">(</span><span class="mi">1024</span><span class="p">);</span><span class="w">   </span><span class="c1">// compila: crea un Buffer de 1024 bytes</span>
+</code></pre></div>
+
+<p>¿Se quería enviar el número 1024 o un buffer vacío de ese tamaño? Con <code>explicit</code> hay que decirlo:</p>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">Buffer</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">Buffer</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
+<span class="p">};</span>
+
+<span class="n">send</span><span class="p">(</span><span class="mi">1024</span><span class="p">);</span><span class="w">           </span><span class="c1">// error: no hay conversión de int a Buffer</span>
+<span class="n">send</span><span class="p">(</span><span class="n">Buffer</span><span class="p">{</span><span class="mi">1024</span><span class="p">});</span><span class="w">   </span><span class="c1">// ok</span>
+</code></pre></div>
+
+<p>Las conversiones implícitas son tolerables por separado y la sobrecarga también. Juntas, cuesta saber qué función se está llamando:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">log</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">enabled</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">log</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">message</span><span class="p">);</span>
+
+<span class="n">log</span><span class="p">(</span><span class="s">&quot;hola&quot;</span><span class="p">);</span><span class="w">   </span><span class="c1">// llama a log(bool)</span>
+</code></pre></div>
+
+<p>Convertir un puntero a <code>bool</code> es una conversión estándar y tiene prioridad sobre construir un <code>std::string</code>. Si además hay deducción de templates, la respuesta puede requerir leer varias firmas.</p>
+<p>Hay más casos de lo mismo:</p>
+<ul>
+<li>Las funciones no son <code>constexpr</code> por defecto. Después llegó <code>consteval</code>, con otro nombre parecido y otras reglas.</li>
+<li>El trailing return type (<code>auto f() -&gt; int</code>) es opcional, convive con la forma clásica y resuelve los nombres de manera algo distinta.</li>
+<li>Un miembro <code>static</code> que no es constante necesita <code>inline</code> (C++17) para inicializarse dentro de la clase. Antes había que definirlo en un <code>.cpp</code>.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">Config</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;app&quot;</span><span class="p">;</span><span class="w">          </span><span class="c1">// error</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;app&quot;</span><span class="p">;</span><span class="w">  </span><span class="c1">// ok</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p>El resultado es una declaración cuidadosa con más keywords que contenido, y varias de ellas casi no se usan fuera de las bibliotecas.</p>
+<p>Con <code>const</code> se discute incluso si vale la pena, como si fuera un ritual. Si fuera el default, casi nadie pediría que todas sus variables fueran mutables. Tampoco hay contradicción en una «variable» inmutable: su valor puede ser distinto en cada llamada, solo que no cambia después de inicializarse.</p>
+<h2>2. Nombres y casts</h2>
+<p>Algunas palabras dicen otra cosa:</p>
+<ul>
+<li><code>std::vector</code> no es un vector matemático, es un array dinámico.</li>
+<li><code>&lt;cmath&gt;</code> y <code>&lt;cstdlib&gt;</code> llevan una <code>c</code> porque vienen de C, no porque sean «la versión de C++».</li>
+<li><code>inline</code> hoy significa, sobre todo, que una definición puede repetirse en varias translation units. Que el compilador expanda o no la llamada es otra decisión.</li>
+</ul>
+<p>Y para obtener un valor de otro tipo hay una lista larga: <code>static_cast</code>, <code>const_cast</code>, <code>dynamic_cast</code>, <code>reinterpret_cast</code>, <code>std::bit_cast</code>, <code>std::get</code>, <code>std::get_if</code>, <code>std::any_cast</code>. Cada uno expresa una intención distinta, y eso es mejor que el cast de C, que las mezcla todas. Pero hay que aprenderlos uno por uno y todos son verbosos.</p>
+<h2>3. Lo que llegó tarde</h2>
+<p>La STL se diseñó alrededor de pasar funciones a los algoritmos, pero las lambdas llegaron en C++11. Hasta entonces, para ordenar por un campo había que definir una función o un struct aparte.</p>
+<p>Las funciones template deducían sus argumentos desde C++98, pero las clases no lo hicieron hasta C++17. De ahí salieron <code>std::make_pair</code> y compañía:</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">a</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;uno&quot;</span><span class="p">);</span><span class="w">   </span><span class="c1">// todo a mano</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_pair</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mf">2.5</span><span class="p">);</span><span class="w">           </span><span class="c1">// una función solo para deducir</span>
+<span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="w"> </span><span class="n">c</span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mf">2.5</span><span class="p">};</span><span class="w">                       </span><span class="c1">// C++17</span>
+</code></pre></div>
+
+<p>C++11 trajo a la vez las lambdas, <code>std::unique_ptr</code> y <code>std::function</code>. Parecen hechos para usarse juntos:</p>
+<div class="highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">42</span><span class="p">);</span>
+<span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">p</span><span class="p">)]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+<span class="c1">// error: la lambda no se puede copiar</span>
+</code></pre></div>
+
+<p>La captura con inicializador es de C++14, pero el problema viene de antes: <code>std::function</code> exige que el objeto sea copiable, aunque la mayoría de los callbacks se guardan una vez y nunca se copian. La corrección llegó en C++23:</p>
+<div class="highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">42</span><span class="p">);</span>
+<span class="n">std</span><span class="o">::</span><span class="n">move_only_function</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">p</span><span class="p">)]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+</code></pre></div>
+
+<p>Y que esté en el estándar no significa que esté en tu compilador: este ejemplo compila con GCC 16, pero no con Apple clang 21.</p>
+<p>Con los threads pasó algo parecido. Si un <code>std::thread</code> se destruye sin haber llamado a <code>join()</code> o <code>detach()</code>, el programa termina:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kr">thread</span><span class="w"> </span><span class="n">t</span><span class="p">{</span><span class="n">work</span><span class="p">};</span>
+<span class="p">}</span><span class="w">   </span><span class="c1">// std::terminate()</span>
+
+<span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">jthread</span><span class="w"> </span><span class="n">t</span><span class="p">{</span><span class="n">work</span><span class="p">};</span>
+<span class="p">}</span><span class="w">   </span><span class="c1">// C++20: hace join al destruirse</span>
+</code></pre></div>
+
+<p><code>std::variant</code> llegó en C++17, pero sin la pieza que hace cómodo visitarlo con lambdas. Hay que escribirla:</p>
+<div class="highlight"><pre><span></span><code><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="p">...</span><span class="w"> </span><span class="n">Ts</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">overloaded</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Ts</span><span class="p">...</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="n">Ts</span><span class="o">::</span><span class="k">operator</span><span class="p">()...;</span>
+<span class="p">};</span>
+
+<span class="n">std</span><span class="o">::</span><span class="n">variant</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;hola&quot;</span><span class="p">;</span>
+
+<span class="n">std</span><span class="o">::</span><span class="n">visit</span><span class="p">(</span><span class="n">overloaded</span><span class="p">{</span>
+<span class="w">    </span><span class="p">[](</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;int: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">&#39;\n&#39;</span><span class="p">;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">[](</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;string: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">&#39;\n&#39;</span><span class="p">;</span><span class="w"> </span><span class="p">},</span>
+<span class="p">},</span><span class="w"> </span><span class="n">v</span><span class="p">);</span>
+</code></pre></div>
+
+<p>Así funciona en C++20. En C++17 hace falta, además, una deduction guide. C++26 agrega <code>v.visit(...)</code> como función miembro. Con ambas cosas un variant casi parece parte del lenguaje, pero <code>overloaded</code> sigue por cuenta de cada proyecto.</p>
+<p>Ese «casi» es otra queja frecuente: <code>std::unique_ptr</code>, <code>std::move</code>, <code>std::optional</code> y <code>std::variant</code> son biblioteca, no lenguaje. No tienen sintaxis propia, sus errores salen de los headers y suelen enseñarse después de <code>new</code> y <code>delete</code>, cuando deberían ir primero.</p>
+<h2>4. Lambdas y templates</h2>
+<p>Una lambda corta no lo es tanto:</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">ranges</span><span class="o">::</span><span class="n">sort</span><span class="p">(</span><span class="n">users</span><span class="p">,</span><span class="w"> </span><span class="p">[](</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">age</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">age</span><span class="p">;</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
+
+<p>En Rust sería <code>|a, b| a.age.cmp(&amp;b.age)</code> y en C#, <code>(a, b) =&gt; a.Age - b.Age</code>. Aquí hacen falta los corchetes, al menos <code>auto</code> en cada parámetro, las llaves y el <code>return</code>. Con tipos explícitos dentro de un namespace, queda más puntuación que lógica. Para este caso ayudan las projections: <code>std::ranges::sort(users, {}, &amp;User::age)</code>.</p>
+<p>Si la lambda es un template y el tipo no se puede deducir, la llamada es peor:</p>
+<div class="highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">make</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[]</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">T</span><span class="p">{};</span><span class="w"> </span><span class="p">};</span>
+
+<span class="n">make</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">();</span><span class="w">                       </span><span class="c1">// error</span>
+<span class="n">make</span><span class="p">.</span><span class="k">template</span><span class="w"> </span><span class="k">operator</span><span class="p">()</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">();</span><span class="w">   </span><span class="c1">// ok</span>
+</code></pre></div>
+
+<p>Además, cada lambda tiene un tipo propio y sin nombre. Una función que recibe <code>std::function&lt;R(T)&gt;</code> no puede deducir <code>R</code> y <code>T</code> a partir de una lambda. Lo habitual es recibir un <code>F</code> cualquiera y obtener el resultado con <code>std::invoke_result_t</code>.</p>
+<p>Tampoco se puede usar <code>auto</code> como argumento de un template para que se deduzca:</p>
+<div class="highlight"><pre><span></span><code><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="o">&amp;</span><span class="p">;</span>
+
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">in</span><span class="o">&lt;</span><span class="k">auto</span><span class="o">&gt;</span><span class="w"> </span><span class="n">item</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">items</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// error</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">item</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">items</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// ok</span>
+</code></pre></div>
+
+<p>En el fondo es la misma molestia: los templates son casi otro lenguaje, con su propia sintaxis, añadido encima del primero. Los concepts y <code>if constexpr</code> lo acercan al código normal, pero no eliminan la frontera.</p>
+<h2>5. Un move que no destruye</h2>
+<p>La move semantics también llegó tarde y hay que pedirla: <code>&amp;&amp;</code>, <code>std::move</code>, <code>std::forward</code>. Explicar por qué <code>T&amp;&amp;</code> a veces es una rvalue reference y a veces una forwarding reference sigue siendo una buena pregunta de entrevista.</p>
+<p>Después de un move, el objeto original sigue existiendo y su destructor se va a ejecutar. Por eso necesita un estado que signifique «aquí ya no hay nada»:</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Connection</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">Connection</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">fd</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">fd_</span><span class="p">{</span><span class="n">fd</span><span class="p">}</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="w">    </span><span class="n">Connection</span><span class="p">(</span><span class="n">Connection</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+<span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="n">fd_</span><span class="p">{</span><span class="n">std</span><span class="o">::</span><span class="n">exchange</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">fd_</span><span class="p">,</span><span class="w"> </span><span class="mi">-1</span><span class="p">)}</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="w">    </span><span class="o">~</span><span class="n">Connection</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fd_</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">-1</span><span class="p">)</span><span class="w"> </span><span class="o">::</span><span class="n">close</span><span class="p">(</span><span class="n">fd_</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">fd_</span><span class="p">;</span><span class="w">   </span><span class="c1">// -1: sin conexión</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p>La clase no tiene constructor por defecto justamente para que no existan conexiones vacías. El move las vuelve a introducir:</p>
+<div class="highlight"><pre><span></span><code><span class="n">Connection</span><span class="w"> </span><span class="n">a</span><span class="p">{</span><span class="n">fd</span><span class="p">};</span>
+<span class="n">Connection</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">a</span><span class="p">);</span>
+<span class="c1">// a existe, pero ya no tiene conexión</span>
+</code></pre></div>
+
+<p>Desde ese momento, cada método tiene que contemplar ese estado o documentar que no se puede llamar.</p>
+<p>¿Por qué se hizo así? La regla de que todo objeto se destruye con su destructor es muy anterior a los moves, y había código que dependía de ella. Para un <code>int</code>, además, mover es copiar y no hay nada que destruir. Se podría imaginar un «move destructor» que conviva con los moves actuales, pero hoy no existe.</p>
+<p>En Rust, usar <code>a</code> después del move es un error de compilación. En C++ es responsabilidad de quien escribe el código. El check <code>bugprone-use-after-move</code> de clang-tidy detecta muchos de estos casos. Si el estado vacío no es aceptable, la clase puede no ser movible y vivir dentro de un <code>std::unique_ptr</code>.</p>
+<h2>6. La herencia de C</h2>
+<p>Un array pasado a una función se convierte en puntero y pierde su longitud, aunque la firma parezca decir otra cosa:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">xs</span><span class="p">[</span><span class="mi">10</span><span class="p">]);</span><span class="w">   </span><span class="c1">// en realidad: int sum(int* xs)</span>
+</code></pre></div>
+
+<p>El <code>10</code> no se comprueba. Tampoco se puede retornar un array ni pasarlo por valor. <code>std::array</code> sí se puede copiar y retornar, y <code>std::span</code> (C++20) conserva la longitud y acepta arrays, <code>std::array</code> y <code>std::vector</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">span</span><span class="o">&lt;</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">xs</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">xs</span><span class="p">)</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">s</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Funcionan bien, pero son parches alrededor de un tipo que nunca llegó a ser como los demás.</p>
+<p>Los literales de string también son arrays de C. Al sumarlos se convierten en punteros, y dos punteros no se suman:</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;abc&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;def&quot;</span><span class="p">;</span><span class="w">                </span><span class="c1">// error</span>
+<span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">{</span><span class="s">&quot;abc&quot;</span><span class="p">}</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;def&quot;</span><span class="p">;</span><span class="w">   </span><span class="c1">// ok</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;abc&quot;</span><span class="w"> </span><span class="s">&quot;def&quot;</span><span class="p">;</span><span class="w">                  </span><span class="c1">// ok: literales contiguos</span>
+</code></pre></div>
+
+<p><code>typedef</code> no crea un tipo, solo otro nombre para el mismo:</p>
+<div class="highlight"><pre><span></span><code><span class="k">typedef</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Apples</span><span class="p">;</span>
+<span class="k">typedef</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Pears</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">total</span><span class="p">(</span><span class="n">Apples</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">Pears</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">p</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// compila</span>
+</code></pre></div>
+
+<p>Para que sean tipos distintos se puede usar <code>enum class</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">enum</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Apples</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="p">{};</span>
+<span class="k">enum</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Pears</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="p">{};</span>
+
+<span class="k">auto</span><span class="w"> </span><span class="n">total</span><span class="p">(</span><span class="n">Apples</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">Pears</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">p</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// error</span>
+</code></pre></div>
+
+<p>El precio es que tampoco se pueden sumar dos <code>Apples</code> sin definir antes el operador.</p>
+<p>Una variable local de tipo básico no se inicializa si no se pide:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">;</span><span class="w">     </span><span class="c1">// valor indeterminado</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="p">{};</span><span class="w">   </span><span class="c1">// 0</span>
+</code></pre></div>
+
+<p>Y al usar una biblioteca de C vuelve la gestión manual de memoria. Conviene encerrarla en un solo lugar:</p>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">FileCloser</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">operator</span><span class="p">()(</span><span class="n">std</span><span class="o">::</span><span class="kt">FILE</span><span class="o">*</span><span class="w"> </span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">fclose</span><span class="p">(</span><span class="n">f</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">FILE</span><span class="p">,</span><span class="w"> </span><span class="n">FileCloser</span><span class="o">&gt;</span><span class="w"> </span><span class="n">file</span><span class="p">{</span><span class="n">std</span><span class="o">::</span><span class="n">fopen</span><span class="p">(</span><span class="s">&quot;config.ini&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;r&quot;</span><span class="p">)};</span>
+</code></pre></div>
+
+<h2>7. UB en código inocente</h2>
+<p>Esta función intenta detectar un overflow:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">bool</span><span class="w"> </span><span class="nf">will_overflow</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>El overflow con signo es UB, así que el compilador puede suponer que no ocurre. Entonces <code>x + 1 &lt; x</code> siempre es falso. Con <code>-O2</code>, tanto GCC como Clang reducen la función a <code>return false</code>. La comprobación tiene que hacerse antes de sumar:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">bool</span><span class="w"> </span><span class="nf">will_overflow</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;::</span><span class="n">max</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Otro caso es el desplazamiento de bits. Al desplazar un entero de 64 bits en 64 posiciones uno esperaría obtener 0, pero también es UB. En x86-64, por ejemplo, la instrucción solo usa los 6 bits bajos del contador y el valor queda igual. Otras arquitecturas dan otro resultado. El lenguaje no elige uno ni agrega una comprobación, para que el desplazamiento pueda ser una sola instrucción.</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="kt">uint64_t</span><span class="w"> </span><span class="nf">shl</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">64</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>El tercero es leer los bytes de un valor como si fueran de otro tipo:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">float</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0f</span><span class="p">;</span>
+
+<span class="k">auto</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">reinterpret_cast</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">uint32_t</span><span class="o">&amp;&gt;</span><span class="p">(</span><span class="n">f</span><span class="p">);</span><span class="w">   </span><span class="c1">// UB: strict aliasing</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">bit_cast</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">uint32_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">f</span><span class="p">);</span><span class="w">       </span><span class="c1">// C++20: 0x3f800000</span>
+</code></pre></div>
+
+<p>En C se suele hacer con una <code>union</code>. En C++, leer un miembro distinto del último que se escribió es, en general, UB. Si lo que se necesita es guardar uno de varios tipos, para eso está <code>std::variant</code>.</p>
+<p>Esto molesta sobre todo a quien escribe código de alto rendimiento: técnicas que funcionan en MSVC, GCC y Clang son formalmente UB. Con el almacenamiento manual pasa lo mismo. No basta con un array de bytes: tiene que estar alineado y el objeto tiene que crearse ahí.</p>
+<div class="highlight"><pre><span></span><code><span class="k">alignas</span><span class="p">(</span><span class="n">T</span><span class="p">)</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">byte</span><span class="w"> </span><span class="n">storage</span><span class="p">[</span><span class="k">sizeof</span><span class="p">(</span><span class="n">T</span><span class="p">)];</span>
+<span class="n">T</span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">::</span><span class="k">new</span><span class="w"> </span><span class="p">(</span><span class="n">storage</span><span class="p">)</span><span class="w"> </span><span class="n">T</span><span class="p">{};</span>
+</code></pre></div>
+
+<p>La idea del UB no es exclusiva de C++ y es útil para optimizar. Lo discutible es cuánto se declara UB y qué poco avisa el compilador. El type system puede demostrar muchas cosas de un programa, pero no que esté libre de UB, y código que funcionó durante años puede dejar de hacerlo al cambiar de versión o de nivel de optimización.</p>
+<p>Para los overflows y desplazamientos inválidos, <code>-fsanitize=undefined</code> ayuda bastante en los tests. Las violaciones de strict aliasing no las detecta. Para esas, Clang tiene <code>-fsanitize=type</code>.</p>
+<h2>8. Errores que hablan de otra cosa</h2>
+<p>Un error dentro de un template suele mostrar la implementación de la biblioteca y no la línea que hay que corregir. Con un <code>std::vector</code>, el idiom para borrar elementos es <code>erase</code> + <code>remove_if</code>. Con un <code>std::map</code> parece que debería ser igual:</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">map</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">m</span><span class="p">{{</span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;b&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">}};</span>
+
+<span class="n">m</span><span class="p">.</span><span class="n">erase</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">remove_if</span><span class="p">(</span><span class="n">m</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">end</span><span class="p">(),</span>
+<span class="w">                       </span><span class="p">[](</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">second</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="p">}),</span>
+<span class="w">        </span><span class="n">m</span><span class="p">.</span><span class="n">end</span><span class="p">());</span>
+</code></pre></div>
+
+<p>No compila, y está bien que así sea: <code>remove_if</code> mueve elementos, y las claves de un <code>map</code> son <code>const</code>. El problema es lo que dice GCC:</p>
+<div class="highlight"><pre><span></span><code>error: use of deleted function &#39;std::pair&lt;_T1, _T2&gt;&amp; std::pair&lt;_T1, _T2&gt;::operator=(...)&#39;
+</code></pre></div>
+
+<p>El mensaje habla de la asignación de un <code>std::pair</code> dentro de la biblioteca. Nada indica que el algoritmo no sirve para contenedores asociativos. Desde C++20 basta con:</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">erase_if</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="p">[](</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">second</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
+
+<p>El mismo <code>const</code> reaparece al pasar el <code>map</code> a un <code>vector</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">ranges</span><span class="o">::</span><span class="n">to</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="c1">// vector&lt;pair&lt;const string, int&gt;&gt;</span>
+<span class="n">std</span><span class="o">::</span><span class="n">ranges</span><span class="o">::</span><span class="n">sort</span><span class="p">(</span><span class="n">v</span><span class="p">);</span><span class="w">   </span><span class="c1">// error</span>
+
+<span class="k">auto</span><span class="w"> </span><span class="n">w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">ranges</span><span class="o">::</span><span class="n">to</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;&gt;&gt;</span><span class="p">();</span>
+<span class="n">std</span><span class="o">::</span><span class="n">ranges</span><span class="o">::</span><span class="n">sort</span><span class="p">(</span><span class="n">w</span><span class="p">);</span><span class="w">   </span><span class="c1">// ok</span>
+</code></pre></div>
+
+<p>Los concepts permiten que el error mencione el requisito que no se cumplió. Pero también trajeron esto:</p>
+<div class="highlight"><pre><span></span><code><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="k">requires</span><span class="w"> </span><span class="k">requires</span><span class="w"> </span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="n">T</span><span class="w"> </span><span class="n">add</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<p>El primer <code>requires</code> impone una condición y el segundo la define en el mismo lugar, como si fuera una lambda, pero de concepts. Tiene lógica. La sintaxis es otra cosa, y para muchos es el ejemplo de cómo el comité estropea una buena idea. Se lee mejor con un nombre:</p>
+<div class="highlight"><pre><span></span><code><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">concept</span><span class="w"> </span><span class="nc">Addable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">requires</span><span class="w"> </span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="n">Addable</span><span class="w"> </span><span class="n">T</span><span class="o">&gt;</span>
+<span class="n">T</span><span class="w"> </span><span class="n">add</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<h2>9. Headers, builds y paquetes</h2>
+<p>Los builds son lentos, y buena parte se explica porque un <code>#include</code> copia texto. Con <code>-std=c++23</code>, un archivo que solo contiene <code>#include &lt;iostream&gt;</code> se expande a unas 68 000 líneas en GCC 16 y a unas 57 000 en Apple clang 21. Ese trabajo se repite en cada translation unit.</p>
+<p>Los headers tampoco separan del todo la interfaz de la implementación:</p>
+<ul>
+<li>El cuerpo de un template normalmente tiene que estar en el header. Se puede mover a un <code>.tpp</code> incluido al final, pero eso solo ordena el código: se sigue compilando igual.</li>
+<li>Los helpers internos quedan a la vista, y de ahí la convención de <code>namespace detail</code>.</li>
+<li>Una función normal definida en un header necesita <code>inline</code>. Si no, al incluirlo en dos <code>.cpp</code> falla el linker.</li>
+<li>En proyectos grandes aparecen los includes circulares y los headers que solo compilan si se incluyen en cierto orden.</li>
+</ul>
+<p>Lo que ayuda sin cambiar de arquitectura:</p>
+<ul>
+<li>usar forward declarations cuando basta con un puntero o una referencia, para no imponer más includes a quien usa la clase;</li>
+<li>revisar si las dependencias hacen lo mismo, porque sus headers también se pagan;</li>
+<li>precompiled headers para lo que casi nunca cambia;</li>
+<li>incluir en cada archivo todo lo que se usa y nada más.</li>
+</ul>
+<p>Los modules de C++20 atacan el problema de raíz, pero su adopción sigue siendo lenta: necesitan que compilador, build system y dependencias los soporten a la vez.</p>
+<p>Queda la pregunta que en Rust se responde con <code>cargo add</code>: ¿cómo agrego una biblioteca? En C++ depende del proyecto. Puede ser vcpkg, Conan, <code>FetchContent</code>, un submódulo de Git o el gestor de paquetes del sistema. Con un buen build system el problema puede quedar resuelto dentro de un equipo, pero no hay un estándar como los que hicieron crecer a Python, Rust o JavaScript. A veces compilar un proyecto ajeno, o instalar una biblioteca grande como Boost, cuesta más que entenderlo.</p>
+<p>Y no termina al instalarla. Hay que actualizarla cuando aparece una vulnerabilidad, y en Europa el Cyber Resilience Act obliga a los fabricantes a notificar las que se estén explotando. Sin un gestor de paquetes, hasta saber qué versiones se usan es trabajo manual.</p>
+<h2>10. Texto y salida</h2>
+<p>El primer programa de casi todos usa <code>&lt;&lt;</code>, un operador de bits, para imprimir. En C++23 ya se puede escribir lo que uno esperaba:</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Hola, {}&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
+</code></pre></div>
+
+<p>Con Unicode falta más. C++20 convirtió <code>char8_t</code> en el tipo para UTF-8, pero no se puede imprimir:</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sa">u8</span><span class="s">&quot;año&quot;</span><span class="p">;</span><span class="w">   </span><span class="c1">// error desde C++20</span>
+</code></pre></div>
+
+<p>Tampoco hay una forma directa de leer un archivo UTF-16. En Windows se nota más:</p>
+<ul>
+<li>Los argumentos de <code>main</code> pueden llegar en una codificación distinta de la de los literales, así que ni un <code>echo</code> es portable.</li>
+<li><code>stdin</code> y <code>stdout</code> se abren en modo texto y traducen los saltos de línea. Un <code>cat</code> que copie los bytes tal cual necesita código específico.</li>
+<li>Desde C++20, <code>std::filesystem::path::u8string()</code> retorna <code>std::u8string</code>, y pasar a <code>std::string</code> exige otra copia.</li>
+<li>Mezclar componentes compilados con y sin <code>_UNICODE</code> termina en una clase propia que guarda el mismo texto en varias codificaciones.</li>
+</ul>
+<p>Lo más práctico es usar UTF-8 en <code>std::string</code> dentro del programa y convertir solo en los bordes, al llamar a la API del sistema.</p>
+<h2>11. Excepciones</h2>
+<p>El estándar no permite garantizar que lanzar una excepción no use memoria dinámica. GCC y Clang normalmente reservan el objeto en el heap, y el mensaje de un <code>std::runtime_error</code> también necesita su propia memoria. En sistemas embebidos o de tiempo real, eso basta para prohibirlas.</p>
+<p>La consecuencia va más allá: comunidades enteras las evitan y recomiendan evitarlas incluso donde harían el código más seguro.</p>
+<p>Se han propuesto varias salidas: un pool reservado de antemano, excepciones sin estado que solo lleven un código de error, o las excepciones deterministas de <a href="https://wg21.link/p0709">P0709</a>. Cambiar el mecanismo actual obligaría a rehacer buena parte de lo que ya tienen los compiladores. Mientras tanto, <code>std::expected</code> (C++23) retorna el error como un valor y no reserva memoria por su cuenta.</p>
+<h2>12. Flujo de control y clases</h2>
+<p><code>break</code> sale de un loop o de un <code>switch</code>, pero no de un <code>if</code> ni de un bloque cualquiera. La propuesta <a href="https://wg21.link/p3568">P3568</a> agrega etiquetas a <code>break</code> y <code>continue</code>, como en Java, pero para loops y <code>switch</code>. Para salir de un bloque quedan <code>goto</code> o, mejor, una función con early return:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Request</span><span class="o">&amp;</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">r</span><span class="p">.</span><span class="n">valid</span><span class="p">())</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">r</span><span class="p">.</span><span class="n">authorized</span><span class="p">())</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="n">save</span><span class="p">(</span><span class="n">r</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>En las clases, un método de la base no puede leer un miembro de la derivada. O se repite el método en cada una, o se agrega un accessor virtual. Desde C++23 también se puede recibir el objeto con su tipo real:</p>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">Shape</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">print</span><span class="p">(</span><span class="k">this</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">self</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">self</span><span class="p">.</span><span class="n">name</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">&#39;\n&#39;</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">Circle</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Shape</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;circle&quot;</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="n">Circle</span><span class="p">{}.</span><span class="n">print</span><span class="p">();</span><span class="w">   </span><span class="c1">// circle</span>
+</code></pre></div>
+
+<p>Esto se resuelve al compilar. A través de un <code>Shape&amp;</code> sigue haciendo falta un método virtual.</p>
+<p>Lo contrario también molesta: empezar cada diseño con una clase base virtual. Es una de las formas más fuertes de acoplamiento que ofrece el lenguaje. Conviene esperar a que haya dos implementaciones reales antes de extraer la interfaz.</p>
+<h2>13. Lo que se paga por la compatibilidad</h2>
+<p>Las features nuevas no reemplazan a las anteriores, se suman a ellas. Hay que conocer <code>std::jthread</code> para escribir código y <code>std::thread</code> para leerlo. Así se llega a varias maneras de hacer lo mismo, muchos paradigmas en un solo lenguaje y décadas de C y de C++ antiguo que no se pueden quitar. Cuánto hay que saber para escribir buen C++ se nota al probar un lenguaje más reciente, que empezó sin esa carga.</p>
+<p>¿Y si se dejara de agregar cosas? Hay quien piensa que el lenguaje debió detenerse en C++11. Otros aceptan los cambios, pero no el ritmo: con un estándar cada tres años, los compiladores se atrasan, como con los modules, y algunas features nacen como parches de las anteriores. Una salida razonable es adoptar uno de cada dos estándares. Otra, más radical, sería elegir con flags qué partes del lenguaje están activas y romper el código antiguo que haga falta.</p>
+<p>También hay buenas defensas:</p>
+<ul>
+<li>El UB que elimina la comprobación de overflow también permite simplificar y vectorizar loops.</li>
+<li>Hay quien prefiere los headers porque muestran la interfaz sin la implementación y obligan a pensarla antes.</li>
+<li>El move no destructivo respeta una regla anterior: un objeto movido se destruye como cualquier otro.</li>
+<li>C++ obliga a pensar con precisión. Es lo que más frustra al empezar y, para muchos, lo que más se agradece después. Donde esa precisión sobraba, como en los pares de iteradores, los ranges ya la redujeron.</li>
+</ul>
+<p>Y queda una molestia que no es del lenguaje: quienes insisten en que hay una única forma correcta de usarlo. Nadie está obligado a usarlo todo, y C++98 sigue siendo válido si resuelve el problema. Eso no hace buenas todas las decisiones, pero «no usa la última feature» no es un argumento.</p>
+<p>No se pueden cambiar los defaults del lenguaje, pero sí los del proyecto: <code>-Wall -Wextra</code>, sanitizers en los tests, clang-tidy y un estándar reciente. No quitan las molestias, pero muchas aparecen antes de llegar a producción.</p>
+                <div class="clear"></div>
+
+                <div class="info">
+                    <a href="https://gcca.github.io/2026/12/24/algunas-molestias-de-cpp/">posted at 10:27</a>
+                    &nbsp;&middot;&nbsp;<a href="https://gcca.github.io/category/secpp.html" rel="tag">SE.C++</a>
+                    &nbsp;&middot;&nbsp;<a href="https://gcca.github.io/category/setips.html" rel="tag">SE.Tips</a>
+                    &nbsp;&middot;
+                    &nbsp;<a href="https://gcca.github.io/tag/c.html" class="tags">C++</a>
+                    &nbsp;<a href="https://gcca.github.io/tag/programming.html" class="tags selected">programming</a>
+                </div>
+            </article>            <h4 class="date">Dec 06, 2026</h4>
 
             <article class="post">
                 <h2 class="title">
@@ -1464,70 +1833,6 @@ zig<span class="w"> </span>cc<span class="w"> </span>-target<span class="w"> </s
                     &nbsp;&middot;
                     &nbsp;<a href="https://gcca.github.io/tag/zig.html" class="tags">Zig</a>
                     &nbsp;<a href="https://gcca.github.io/tag/c.html" class="tags">C</a>
-                    &nbsp;<a href="https://gcca.github.io/tag/programming.html" class="tags selected">programming</a>
-                </div>
-            </article>            <h4 class="date">Oct 24, 2024</h4>
-
-            <article class="post">
-                <h2 class="title">
-                    <a href="https://gcca.github.io/2024/10/24/genuid-lockfree/" rel="bookmark" title="Permanent Link to &quot;Generador de UID y Lock free&quot;">Generador de UID y Lock free</a>
-                </h2>
-
-                
-                
-
-                <a class="thumbnail-link" href="https://gcca.github.io/2024/10/24/genuid-lockfree/" aria-label="Generador de UID y Lock free">
-                    <img class="post-thumbnail" src="https://gcca.github.io/images/thumbnails/03.jpg" alt="" width="849" height="490" loading="lazy" decoding="async" />
-                </a>
-
-                <p>Exploraremos dos enfoques para generar IDs en C++: uno utilizando mecanismos de bloqueo (LockTierUID) y otro libre de bloqueo (LockFreeUID). Ambos generan IDs de 64 bits y son compatibles con C++11. Estas son sus definiciones:</p>
-<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="kt">int64_t</span><span class="w"> </span><span class="nf">LockTierUID</span><span class="p">();</span>
-<span class="n">std</span><span class="o">::</span><span class="kt">int64_t</span><span class="w"> </span><span class="nf">LockFreeUID</span><span class="p">();</span>
-</code></pre></div>
-
-<p>Un primera versión sencilla para entender el concepto de LockTierUID sería la siguiente:</p>
-<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="kt">int64_t</span><span class="w"> </span><span class="nf">genuid::LockTierUID</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">lock_guard</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">mutex</span><span class="o">&gt;</span><span class="w"> </span><span class="n">lock</span><span class="p">(</span><span class="n">mtx</span><span class="p">);</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="o">++</span><span class="n">counter</span><span class="p">;</span>
-<span class="p">}</span>
-</code></pre></div>
-
-<p>El ejemplo puede verse en el repositorio <a href="https://github.com/gcca/genuid">genuid</a>.</p>
-<p>El método <em>LockTierUID</em> utiliza un std::mutex para asegurar que la generación de IDs sea segura en entornos multithreaded. Maneja posibles colisiones de timestamp incrementando el número de secuencia o esperando al siguiente ciclo de tiempo si se agota. El método <em>LockFreeUID</em> intenta generar IDs sin necesidad de bloqueo utilizando operaciones atómicas. Si hay un conflicto en el timestamp, intenta actualizar el número de secuencia de manera atómica. En ambos casos, el mecanismo de timestamp busca generar IDs basados en la diferencia de tiempo desde el timestamp de base. Este enfoque permite generar IDs únicos de manera eficiente, con consideraciones para la concurrencia y el desbordamiento de secuencias, adecuado para applicaciones con requerimientos de alto rendimiento y escalabilidad.</p>
-<p>Con el objetivo de probar la concurrencia, se crearon unos tests que muestran cómo las funciones trabajan sobre un entorno multithreading. LockTierUID asegura la exclusión mutua con un mutex, lo cual es más simple pero puede ser menos eficiente en sistemas altamente concurrentes. LockFreeUID intenta evitar bloqueos, potencialmente mejorando el rendimiento pero a costa de una implementación más compleja y con la posibilidad de bucles de espera durante la contención.</p>
-<p>Para validar la unicidad, se usa un unordered-set para verificar de que no hay duplicados mostrando que los IDs son efectivamente únicos. Al generar un gran número de IDs (10,000), estos tests también prueban la capacidad de las funciones para escalar en términos de generación de IDs únicos. Este enfoque no solo muestra cómo se usan las funciones sino también cómo se aseguran que funcionen correctamente en condiciones de alta concurrencia, lo cual es crucial para entender y elegir entre implementaciones con y sin bloqueo.</p>
-<p>Benchmark:</p>
-<div class="highlight"><pre><span></span><code><span class="c">Run on (8 X 24 MHz CPU s)</span>
-<span class="c">CPU Caches:</span>
-<span class="c">  L1 Data 64 KiB</span>
-<span class="c">  L1 Instruction 128 KiB</span>
-<span class="c">  L2 Unified 4096 KiB (x8)</span>
-<span class="c">Load Average: 1</span><span class="nt">.</span><span class="c">27</span><span class="nt">,</span><span class="c"> 0</span><span class="nt">.</span><span class="c">98</span><span class="nt">,</span><span class="c"> 1</span><span class="nt">.</span><span class="c">09</span>
-<span class="nb">------------------------------------------------------</span>
-<span class="c">Benchmark            Time             CPU   Iterations</span>
-<span class="nb">------------------------------------------------------</span>
-<span class="c">BM_LockTier     133613 ns       133613 ns        10000</span>
-<span class="c">BM_LockFree       37</span><span class="nt">.</span><span class="c">3 ns         37</span><span class="nt">.</span><span class="c">3 ns     18792047</span>
-</code></pre></div>
-
-<p>La diferencia en tiempo es amplia, con LockFreeUID siendo aproximadamente 3,582 veces más rápido que LockTierUID en la generación de IDs. Esto se debe a que LockFreeUID evita el costo de adquirir y liberar un mutex en cada operación. No obstante, LockTierUID tiene oportunidades de mejora sin dejar el lock.</p>
-<p>Simplicidad / Complejidad: Aunque LockFreeUID ofrece un rendimiento superior, su implementación y depuración pueden ser más complejas debido a la naturaleza de los algoritmos sin bloqueo. LockTierUID, con su enfoque más tradicional, es más recto en su implementación pero a costa de rendimiento.</p>
-<p>Caso de uso: Para sistemas con baja a mediana concurrencia, LockTierUID puede ser suficiente y más fácil de mantener.
-En aplicaciones de alta concurrencia, como sistemas de transacciones de alta frecuencia, LockFreeUID sería la elección preferida para minimizar latencias.</p>
-<p>Mantenimiento y depuración: Los algoritmos sin bloqueo pueden introducir sutiles errores de concurrencia que son difíciles de detectar y corregir. Por otro lado, las implementaciones con locks son generalmente más predecibles y más fáciles de depurar.</p>
-<p>Entonces, al elegir entre estos métodos, considerar:</p>
-<ul>
-<li>Rendimiento: ¿Hasta qué punto el rendimiento afecta la funcionalidad del sistema?</li>
-<li>Complejidad: ¿El equipo tiene la experiencia y el tiempo para manejar un algoritmo sin bloqueo?</li>
-<li>Escalabilidad: ¿El sistema se espera que maneje un aumento en la concurrencia en el futuro?</li>
-</ul>
-                <div class="clear"></div>
-
-                <div class="info">
-                    <a href="https://gcca.github.io/2024/10/24/genuid-lockfree/">posted at 23:14</a>
-                    &nbsp;&middot;&nbsp;<a href="https://gcca.github.io/category/seavail.html" rel="tag">SE.Avail</a>
-                    &nbsp;&middot;
-                    &nbsp;<a href="https://gcca.github.io/tag/c.html" class="tags">c++</a>
                     &nbsp;<a href="https://gcca.github.io/tag/programming.html" class="tags selected">programming</a>
                 </div>
             </article>
