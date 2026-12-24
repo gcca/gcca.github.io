@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <link rel="preload" href="https://gcca.github.io/theme/fonts/iosevka-ss08/regular.woff2" as="font" type="font/woff2" crossorigin>
     <script src="https://gcca.github.io/theme/js/theme.js"></script>
-    <script defer src="https://gcca.github.io/theme/js/math.js"></script>
     <title>(gcca) | articles in the "SE.Note" category</title>
     <link href="https://gcca.github.io/feeds/all.rss.xml" type="application/rss+xml" rel="alternate" title="(gcca) Full RSS Feed" />
     <link rel="stylesheet" href="https://gcca.github.io/theme/css/main.css" type="text/css" />
@@ -15,6 +14,7 @@
     <meta name="generator" content="Pelican" />
     <meta name="description" content="(gcca) blog" />
     <meta name="author" content="Cristhian Gonzales C." />
+<script defer src="https://gcca.github.io/theme/js/mermaid.js"></script>
 
 <meta property="og:title" content="(gcca) | articles in the &quot;SE.Note&quot; category" />
 <meta property="og:description" content="(gcca) blog" />
@@ -51,7 +51,138 @@
             </a></h1></div>
     </header>
     <div id="wrapper">
-        <div id="content">            <h4 class="date">Nov 15, 2026</h4>
+        <div id="content">            <h4 class="date">Dec 24, 2026</h4>
+
+            <article class="post">
+                <h2 class="title">
+                    <a href="https://gcca.github.io/2026/12/24/oauth-en-mas-de-1000-apis/" rel="bookmark" title="Permanent Link to &quot;OAuth en más de 1000 APIs&quot;">OAuth en más de 1000 APIs</a>
+                </h2>
+
+                
+                
+
+                <a class="thumbnail-link" href="https://gcca.github.io/2026/12/24/oauth-en-mas-de-1000-apis/" aria-label="OAuth en más de 1000 APIs">
+                    <img class="post-thumbnail" src="https://gcca.github.io/images/thumbnails/05.jpg" alt="" width="784" height="490" loading="lazy" decoding="async" />
+                </a>
+
+                <p>En mayo de 2025, por un <a href="https://github.com/NangoHQ/nango/pull/3995">cambio</a> en un <code>if</code> cuya condición nunca se cumplía, los jobs de <a href="https://nango.dev/blog/lessons-from-operating-api-auth-for-900-apis/">Nango</a> renovaban los tokens y descartaban la respuesta. En la base de datos quedaban los tokens anteriores. Para cuando <a href="https://github.com/NangoHQ/nango/commit/b20e70d04d1ae191c4e04c707b82ed2c3d87f7e2">se revirtió el cambio</a>, en menos de dos horas, ya se habían renovado las credenciales de cientos de conexiones.</p>
+<p>En la mayoría de las APIs el problema se resolvió solo. En la siguiente ejecución del job se usó el mismo <em>refresh token</em> y esta vez sí se guardó la respuesta.</p>
+<p>¿Y en las demás?</p>
+<h2>Rotación de tokens</h2>
+<p>El <em>access token</em> se envía a la API para consultar, por ejemplo, las facturas de una cuenta. El <em>refresh token</em> se envía al servidor de autorización para obtener otro <em>access token</em> sin volver a pedirle al usuario que autorice la aplicación.</p>
+<p>Al renovar un <em>access token</em>, algunas APIs devuelven también un nuevo <em>refresh token</em> e invalidan el anterior. En la base de datos quedó el que ya no servía y el único que servía se había descartado. Hubo que pedirles a los usuarios que volvieran a autorizar la aplicación.</p>
+<p>Lo mismo puede ocurrir sin ningún bug en la escritura. Dos workers leen el mismo <em>refresh token</em>. El primero lo usa y guarda el nuevo. El segundo, que ya había leído el anterior, lo usa también.</p>
+<p>En Airtable, pasado un breve período de gracia, ese segundo intento revoca toda la autorización. De poco sirve que el primer worker haya guardado el token nuevo. En Xero, en cambio, si se pierde la respuesta se puede reintentar con el token anterior hasta 30 minutos después.</p>
+<pre class="mermaid">---
+config:
+  sequence:
+    width: 100
+    actorMargin: 28
+    height: 42
+    mirrorActors: false
+---
+sequenceDiagram
+    accTitle: Dos workers usan el mismo refresh token en Airtable
+    participant A as Worker A
+    participant DB as BD
+    participant B as Worker B
+    participant P as Airtable
+    DB--&gt;&gt;A: R0
+    DB--&gt;&gt;B: R0
+    A-&gt;&gt;P: Renovar con R0
+    P--&gt;&gt;A: R1
+    A-&gt;&gt;DB: Guardar R1
+    Note over B,P: Vence el período de gracia
+    B-&gt;&gt;P: Renovar con R0
+    P--&gt;&gt;B: Error
+    Note over DB,P: Se revoca la autorización. R1 ya no sirve.</pre>
+<p>Hay otro detalle en Airtable. Al renovar el token se invalida también el <em>access token</em> anterior. Un job que recorre varias páginas de resultados puede consultar la primera sin problemas y fallar en la segunda si entre ambas peticiones se renovaron las credenciales.</p>
+<h3>¿Qué se protege con el lock?</h3>
+<p>En Nango se usa un lock distribuido por conexión. Si los dos workers leen <code>R0</code> antes de adquirir el lock y solo se serializan las llamadas al proveedor, se sigue enviando <code>R0</code> dos veces.</p>
+<p>De ahí la segunda lectura. Una vez adquirido el lock, se vuelven a leer las credenciales de la base de datos y se comprueba de nuevo la expiración. Si el primer worker ya las renovó, el segundo se limita a usar las que acaba de leer.</p>
+<pre class="mermaid">---
+config:
+  htmlLabels: false
+  flowchart:
+    nodeSpacing: 22
+    rankSpacing: 32
+    padding: 10
+---
+flowchart TD
+    accTitle: Renovación de credenciales con un lock por conexión
+    A["Sincronización, acción o&lt;br/&gt;comprobación diaria"] --&gt; B{"¿Expira dentro&lt;br/&gt;del margen?"}
+    B --&gt;|No| C["Usar el token actual"]
+    B --&gt;|Sí| D["Adquirir el lock&lt;br/&gt;de la conexión"]
+    D --&gt; E["Volver a leer las&lt;br/&gt;credenciales guardadas"]
+    E --&gt; F{"¿Sigue por&lt;br/&gt;expirar?"}
+    F --&gt;|No| G["Liberar el lock y usar&lt;br/&gt;el token guardado"]
+    F --&gt;|Sí| H["Solicitar la renovación&lt;br/&gt;al proveedor"]
+    H --&gt; I["Guardar de inmediato&lt;br/&gt;los tokens recibidos"]
+    I --&gt; J["Liberar el lock y usar&lt;br/&gt;el token nuevo"]</pre>
+<p>Ese es el caso en que todo sale bien. ¿Qué pasa si el proveedor emitió <code>R1</code> pero se perdió la respuesta? En la base de datos sigue figurando <code>R0</code>. El lock evita que dos workers renueven a la vez, pero la emisión de <code>R1</code> y la escritura en la base de datos siguen siendo dos operaciones independientes.</p>
+<p>Por eso, en cuanto se recibe la respuesta se guardan ambos tokens antes de ejecutar cualquier otra operación que pueda fallar. En Nango se agregaron pruebas de regresión para esa escritura y alertas para detectar anomalías en las renovaciones.</p>
+<h2>¿Cuándo expira un token?</h2>
+<p>La <a href="https://datatracker.ietf.org/doc/html/rfc6749#section-5.1">sección 5.1 del RFC 6749</a> recomienda incluir <code>expires_in</code> en la respuesta, pero no lo exige. Un valor de <code>3600</code> indica que el token dura una hora desde que se generó la respuesta. ¿Y si falta el campo?</p>
+<p>En <a href="https://github.com/NangoHQ/nango/issues/6775">Zendesk</a>, si se omite <code>expires_in</code> al solicitar el token, tampoco aparece en la respuesta, aunque el token igual expira. En Nango se detectó el cambio cuando ya había expirado también el <em>refresh token</em>.</p>
+<p>En Salesforce se necesita otra consulta, al endpoint de introspección, para obtener la fecha de expiración.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">POST</span> <span class="nn">/services/oauth2/introspect</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+<span class="na">Host</span><span class="o">:</span> <span class="l">yourInstance.my.salesforce.com</span>
+<span class="na">Authorization</span><span class="o">:</span> <span class="l">Basic &lt;base64 de client_id:client_secret&gt;</span>
+<span class="na">Content-Type</span><span class="o">:</span> <span class="l">application/x-www-form-urlencoded</span>
+
+<span class="nt">token</span><span class="o">=</span><span class="s">&lt;access_token&gt;</span><span class="p">&amp;</span><span class="nt">token_type_hint</span><span class="o">=</span><span class="s">access_token</span>
+</code></pre></div>
+
+<p>Una respuesta de ejemplo:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;active&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;scope&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;id api refresh_token&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;exp&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1549921091</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;iat&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1549917491</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;token_type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Bearer&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;client_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;xxxxxxxxxxxxxxxxxxxx&quot;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Aquí <code>exp</code> e <code>iat</code> son timestamps Unix. La duración del token es <code>exp - iat = 3600</code> segundos. Para saber cuánto tiempo le queda se resta de <code>exp</code> la hora actual, también en segundos.</p>
+<p>En junio de 2024, para algunos tokens, Salesforce empezó a responder intermitentemente con <code>unsupported_token_type</code>. Cuando fallaba la introspección, en Nango se renovaba el token de todas maneras. Con el nuevo, la misma consulta funcionaba. Quedó sin determinar por qué fallaba con el anterior.</p>
+<h3>El margen de renovación</h3>
+<p>Incluso conociendo la fecha, ¿con cuánta anticipación se puede renovar el token? En Nango se renovaba 15 minutos antes. En Exact Online el <em>access token</em> dura 10 minutos y recién se admite la renovación durante los últimos 30 segundos. Con esa regla fallaban todas las renovaciones. Se terminó <a href="https://github.com/NangoHQ/nango/issues/748">configurando el margen por proveedor</a>.</p>
+<h3>¿Y el refresh token?</h3>
+<p>En NetSuite dura siete días, al cabo de los cuales se requiere otra vez el consentimiento del usuario. En Google puede durar indefinidamente, pero hay excepciones. Influyen el estado de la aplicación (por ejemplo, <code>Testing</code>), el límite de 100 <em>refresh tokens</em> vigentes por usuario y cliente, y el tiempo transcurrido desde el último uso.</p>
+<p>Este último caso se presta para un cron. Si el token expira a los seis meses de inactividad, basta con <a href="https://github.com/NangoHQ/nango/pull/2094">usarlo periódicamente</a> aunque no haya nada que sincronizar. Eso resuelve el caso de inactividad, pero no el de los siete días de NetSuite.</p>
+<h2>Un 200 OK</h2>
+<p>El endpoint de tokens de Zoho CRM puede devolver <code>200 OK</code> con el error en el cuerpo de la respuesta. Una de las APIs SOAP integradas devuelve ese mismo código incluso si la contraseña es incorrecta. En LastPass el error llega en texto plano y se busca literalmente la cadena <code>Authorization Error</code>.</p>
+<p>El caso de Workday y Dayforce es más sutil. Si falta un permiso, la consulta puede devolver una lista vacía. ¿No hay registros o la aplicación no tiene permiso para leerlos?</p>
+<p>Para comprobar si las credenciales siguen funcionando, en Nango se define por proveedor qué endpoint consultar y cómo interpretar la respuesta. Al hacerse el análisis, solo 276 de los aproximadamente 935 proveedores del <a href="https://github.com/NangoHQ/nango/blob/master/packages/providers/providers.yaml">registro de Nango</a> tenían configurado un endpoint autenticado para esa comprobación.</p>
+<h2>Cambios incompatibles</h2>
+<p>El 16 % de los commits que modificaban la configuración de los proveedores en Nango eran correcciones.</p>
+<p><a href="https://github.com/NangoHQ/nango/pull/3618">Figma</a> cambió el host de OAuth y pasó a exigir las credenciales en la cabecera <code>Authorization</code> con el esquema <code>Basic</code>. Antes se enviaban en el cuerpo de la petición. El cambio se anunció por correo.</p>
+<p>En Shopify, aplicaciones que recibían tokens <em>offline</em> sin fecha de expiración empezaron a recibirlos con fecha de expiración. En Nango se <a href="https://github.com/NangoHQ/nango/pull/5940">ajustó la configuración</a> para conservar el comportamiento anterior.</p>
+<h2>Probar la integración</h2>
+<p>No siempre se dispone de una cuenta para probar la integración. En Salesforce Data Cloud se requieren dos intercambios de tokens consecutivos en hosts distintos. Como ninguna de las cuentas de prueba de Nango tenía habilitado Data Cloud, se implementó un servidor de prueba a partir de las respuestas de ejemplo de la documentación.</p>
+<p>En LastPass casi todas las operaciones se hacen contra la misma URL. La acción se indica en el cuerpo de la petición. El proxy de Nango asumía que cada integración definiría sus endpoints y hubo que admitir también integraciones con solo la URL base.</p>
+<p>En Asana, la solución al error <code>client_id is missing or invalid</code> apareció en el foro de soporte. En Read.ai la propia documentación apuntaba a una página interna de pruebas. La URL de autorización se obtuvo consultando el endpoint de descubrimiento de OpenID.</p>
+<h2>Del lado de la API</h2>
+<ul>
+<li>Devolver <code>expires_in</code> en segundos y documentar en qué casos se revoca la autorización.</li>
+<li>Al rotar tokens, considerar un período de gracia breve para los reintentos. Durante ese intervalo también se admite la reutilización de un token robado.</li>
+<li>Distinguir entre un token expirado, una autorización revocada y un permiso insuficiente. Un <code>invalid_grant</code> dice poco y un <code>200 OK</code> con una lista vacía, menos.</li>
+<li>Versionar y anunciar los cambios incompatibles, conservando el comportamiento de los clientes existentes.</li>
+<li>Mantener la documentación pública y ofrecer un entorno donde se pueda probar el flujo completo.</li>
+<li>Respetar las convenciones cuando la especificación deja varias opciones. Si la API que se ofrece es REST, evitar que para ciertas operaciones sea indispensable recurrir a SOAP o revisar un WSDL.</li>
+</ul>
+                <div class="clear"></div>
+
+                <div class="info">
+                    <a href="https://gcca.github.io/2026/12/24/oauth-en-mas-de-1000-apis/">posted at 06:54</a>
+                    &nbsp;&middot;&nbsp;<a href="https://gcca.github.io/category/senote.html" rel="tag">SE.Note</a>
+                    &nbsp;&middot;
+                    &nbsp;<a href="https://gcca.github.io/tag/software-engineering.html" class="tags">Software Engineering</a>
+                    &nbsp;<a href="https://gcca.github.io/tag/architecture.html" class="tags">architecture</a>
+                    &nbsp;<a href="https://gcca.github.io/tag/oauth.html" class="tags">OAuth</a>
+                </div>
+            </article>            <h4 class="date">Nov 15, 2026</h4>
 
             <article class="post">
                 <h2 class="title">

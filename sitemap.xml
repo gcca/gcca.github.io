@@ -92,6 +92,22 @@
     <lastmod>2026-11-21T03:36:00-05:00</lastmod>
   </url>
   <url>
+    <loc>https://gcca.github.io/2026/12/06/algunos-slops/</loc>
+    <lastmod>2026-12-06T14:27:00-05:00</lastmod>
+  </url>
+  <url>
+    <loc>https://gcca.github.io/2026/12/06/fechas-en-postgresql/</loc>
+    <lastmod>2026-12-06T14:36:00-05:00</lastmod>
+  </url>
+  <url>
+    <loc>https://gcca.github.io/2026/12/06/leyes-hacker/</loc>
+    <lastmod>2026-12-06T14:20:00-05:00</lastmod>
+  </url>
+  <url>
+    <loc>https://gcca.github.io/2026/12/24/oauth-en-mas-de-1000-apis/</loc>
+    <lastmod>2026-12-24T06:54:00-05:00</lastmod>
+  </url>
+  <url>
     <loc>https://gcca.github.io/archives/</loc>
   </url>
   <url>
@@ -111,6 +127,9 @@
   </url>
   <url>
     <loc>https://gcca.github.io/author/gcca/page/6/</loc>
+  </url>
+  <url>
+    <loc>https://gcca.github.io/author/gcca/page/7/</loc>
   </url>
   <url>
     <loc>https://gcca.github.io/authors.html</loc>
@@ -158,6 +177,9 @@
     <loc>https://gcca.github.io/category/setips.html</loc>
   </url>
   <url>
+    <loc>https://gcca.github.io/category/setips/page/2/</loc>
+  </url>
+  <url>
     <loc>https://gcca.github.io/page/2/</loc>
   </url>
   <url>
@@ -171,6 +193,9 @@
   </url>
   <url>
     <loc>https://gcca.github.io/page/6/</loc>
+  </url>
+  <url>
+    <loc>https://gcca.github.io/page/7/</loc>
   </url>
   <url>
     <loc>https://gcca.github.io/tag/architecture.html</loc>
@@ -209,7 +234,16 @@
     <loc>https://gcca.github.io/tag/note.html</loc>
   </url>
   <url>
+    <loc>https://gcca.github.io/tag/oauth.html</loc>
+  </url>
+  <url>
+    <loc>https://gcca.github.io/tag/postgresql.html</loc>
+  </url>
+  <url>
     <loc>https://gcca.github.io/tag/programming.html</loc>
+  </url>
+  <url>
+    <loc>https://gcca.github.io/tag/programming/page/2/</loc>
   </url>
   <url>
     <loc>https://gcca.github.io/tag/project-euler.html</loc>
@@ -224,10 +258,16 @@
     <loc>https://gcca.github.io/tag/software-engineering.html</loc>
   </url>
   <url>
+    <loc>https://gcca.github.io/tag/sql.html</loc>
+  </url>
+  <url>
     <loc>https://gcca.github.io/tag/statistics.html</loc>
   </url>
   <url>
     <loc>https://gcca.github.io/tag/tips.html</loc>
+  </url>
+  <url>
+    <loc>https://gcca.github.io/tag/tips/page/2/</loc>
   </url>
   <url>
     <loc>https://gcca.github.io/tag/zig.html</loc>

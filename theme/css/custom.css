@@ -88,3 +88,13 @@ pre code {
 .post div.math, .page div.math {
     overflow-x: auto;
 }
+
+pre.mermaid svg {
+    background: white;
+    min-width: 456px;
+    margin-bottom: 0;
+}
+
+pre.mermaid[data-palette="dark"] svg {
+    background: #333;
+}

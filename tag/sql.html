@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="preload" href="https://gcca.github.io/theme/fonts/iosevka-ss08/regular.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="https://gcca.github.io/theme/js/theme.js"></script>
+    <title>(gcca) | articles tagged "SQL"</title>
+    <link href="https://gcca.github.io/feeds/all.rss.xml" type="application/rss+xml" rel="alternate" title="(gcca) Full RSS Feed" />
+    <link href="https://gcca.github.io/feeds/sql.rss.xml" type="application/rss+xml" rel="alternate" title="(gcca) Tags RSS Feed" />
+    <link rel="stylesheet" href="https://gcca.github.io/theme/css/main.css" type="text/css" />
+    <link rel="stylesheet" href="https://gcca.github.io/theme/css/pygments.css" type="text/css" />
+    <link rel="stylesheet" href="https://gcca.github.io/theme/css/custom.css" type="text/css" />
+    <link rel="stylesheet" href="https://gcca.github.io/theme/css/theme.css" type="text/css" />
+    <meta name="generator" content="Pelican" />
+    <meta name="description" content="(gcca) blog" />
+    <meta name="author" content="Cristhian Gonzales C." />
+
+<meta property="og:title" content="(gcca) | articles tagged &quot;SQL&quot;" />
+<meta property="og:description" content="(gcca) blog" />
+<meta property="og:url" content="https://gcca.github.io/tag/sql.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="(gcca)" />
+<meta property="og:locale" content="es_PE" />
+<meta property="og:image" content="https://gcca.github.io/images/thumbnails/01.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="(gcca) | articles tagged &quot;SQL&quot;" />
+<meta name="twitter:description" content="(gcca) blog" />
+<meta name="twitter:image" content="https://gcca.github.io/images/thumbnails/01.jpg" />
+<meta property="og:image:width" content="760" />
+<meta property="og:image:height" content="519" />
+<meta property="og:image:type" content="image/jpeg" /></head>
+<body>
+    <header>
+        <nav style="overflow: hidden;">
+            <ul>
+                <li id="theme-control" hidden><label for="theme-select">Theme</label> <select id="theme-select"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></li>
+                <li class="ephemeral selected"><a href="https://gcca.github.io/tag/sql.html">SQL</a></li>
+                <li><a href="https://gcca.github.io/">Home</a></li>
+                <li><a href="https://x.com/gcca__">X</a></li>
+                <li><a href="https://github.com/gcca">GitHub</a></li>
+                <li><a href="https://gcca.github.io/tags">Tags</a></li>
+                <li><a href="https://gcca.github.io/categories">Categories</a></li>
+                <li><a href="https://gcca.github.io/archives">Archives</a></li>
+            </ul>
+        </nav>
+        <div class="header_box" style="height: 50px">
+        <h1><a href="https://gcca.github.io/">
+            <img src="/images/logo.png" class="avatar" alt="" width="246" height="200" /><span class="site_title">(gcca)</span>
+            </a></h1></div>
+    </header>
+    <div id="wrapper">
+        <div id="content">            <h4 class="date">Dec 06, 2026</h4>
+
+            <article class="post">
+                <h2 class="title">
+                    <a href="https://gcca.github.io/2026/12/06/fechas-en-postgresql/" rel="bookmark" title="Permanent Link to &quot;Fechas en PostgreSQL&quot;">Fechas en PostgreSQL</a>
+                </h2>
+
+                
+                
+
+                <a class="thumbnail-link" href="https://gcca.github.io/2026/12/06/fechas-en-postgresql/" aria-label="Fechas en PostgreSQL">
+                    <img class="post-thumbnail" src="https://gcca.github.io/images/thumbnails/05.jpg" alt="" width="784" height="490" loading="lazy" decoding="async" />
+                </a>
+
+                <p>Este artículo es la contraparte para PostgreSQL de <a href="https://www.mon-code.net/post/106/handling-dates-and-times-in-sql-queries-with-mysql-%26-mariadb">handling dates and times with MySQL &amp; MariaDB</a>. Las necesidades son las mismas: obtener la fecha actual, extraer una parte, formatear, sumar un intervalo, calcular una diferencia, convertir y filtrar por un rango de fechas sin romper el índice. Pero PostgreSQL las resuelve de otra manera: pocas funciones dedicadas y muchos operadores sobre los tipos <code>date</code>, <code>timestamp</code> e <code>interval</code>. Todos los ejemplos usan una columna <code>timestamp</code> llamada <code>ts</code>.</p>
+<p><em>Probado con PostgreSQL 18 (noviembre de 2026).</em></p>
+<p><strong>TL;DR</strong>: <code>now()</code> da la hora de inicio de la transacción y <code>clock_timestamp()</code>, la hora real; <code>EXTRACT()</code> y <code>date_trunc()</code> extraen o truncan una fecha; <code>to_char()</code> la formatea; un intervalo se suma con <code>+ interval '5 days'</code>; restar dos fechas da un <code>interval</code> (o un número de días entre dos valores <code>date</code>); <code>to_date()</code>, <code>to_timestamp()</code> y <code>AT TIME ZONE</code> convierten. Para filtrar un período, usa <code>&gt;=</code> y <code>&lt;</code> sobre la columna sin transformar.</p>
+<h2>¿timestamp o timestamptz?</h2>
+<p>PostgreSQL tiene dos tipos para una fecha con hora. <code>timestamp</code> (<code>timestamp without time zone</code>) guarda el valor tal cual, como <code>DATETIME</code> en MySQL. <code>timestamptz</code> (<code>timestamp with time zone</code>) convierte el valor a UTC al escribir y lo muestra en el time zone de la sesión (parámetro <code>timezone</code>) al leer, como <code>TIMESTAMP</code> en MySQL, pero desde el 4713 a. C. hasta el año 294276. Ninguno de los dos guarda el time zone original. La <a href="https://wiki.postgresql.org/wiki/Don%27t_Do_This#Don.27t_use_timestamp_.28without_time_zone.29">wiki de PostgreSQL</a> recomienda <code>timestamptz</code> para instantes en el tiempo (creación, pedido, log); en este artículo uso <code>timestamp</code> para que los resultados no dependan del time zone de la sesión, salvo en la parte sobre time zones.</p>
+<h2>Obtener la fecha y hora actuales</h2>
+<p><code>now()</code> (o <code>current_timestamp</code>) devuelve un <code>timestamptz</code>; <code>current_date</code> y <code>current_time</code> devuelven solo una parte, y <code>localtimestamp</code> devuelve un <code>timestamp</code> sin time zone.</p>
+<div class="highlight"><pre><span></span><code><span class="k">SET</span><span class="w"> </span><span class="n">timezone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Europe/Paris&#39;</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">now</span><span class="p">(),</span><span class="w"> </span><span class="k">current_date</span><span class="p">,</span><span class="w"> </span><span class="k">current_time</span><span class="p">,</span><span class="w"> </span><span class="k">localtimestamp</span><span class="p">;</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>              now              | current_date |    current_time    |       localtimestamp
+-------------------------------+--------------+--------------------+----------------------------
+ 2026-11-07 19:25:54.991767+01 | 2026-11-07   | 19:25:54.991767+01 | 2026-11-07 19:25:54.991767
+</code></pre></div>
+
+<p>Cuidado: <code>now()</code> queda fijado al inicio de la <strong>transacción</strong>, no del statement como en MySQL. <code>statement_timestamp()</code> da el inicio del statement, y <code>clock_timestamp()</code> la hora real, que avanza incluso durante el statement:</p>
+<div class="highlight"><pre><span></span><code><span class="k">BEGIN</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">now</span><span class="p">(),</span><span class="w"> </span><span class="n">statement_timestamp</span><span class="p">(),</span><span class="w"> </span><span class="n">clock_timestamp</span><span class="p">(),</span><span class="w"> </span><span class="n">pg_sleep</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">clock_timestamp</span><span class="p">();</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>              now              |      statement_timestamp      |        clock_timestamp        | pg_sleep |        clock_timestamp
+-------------------------------+-------------------------------+-------------------------------+----------+-------------------------------
+ 2026-11-07 19:25:54.991929+01 | 2026-11-07 19:25:54.991967+01 | 2026-11-07 19:25:54.992115+01 |          | 2026-11-07 19:25:56.994225+01
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">now</span><span class="p">(),</span><span class="w"> </span><span class="n">statement_timestamp</span><span class="p">();</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>              now              |      statement_timestamp
+-------------------------------+-------------------------------
+ 2026-11-07 19:25:54.991929+01 | 2026-11-07 19:25:56.994603+01
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code><span class="k">COMMIT</span><span class="p">;</span>
+</code></pre></div>
+
+<p>En el segundo statement, <code>now()</code> no se movió: en una transacción larga, todas las filas insertadas con <code>DEFAULT now()</code> reciben la misma fecha.</p>
+<h2>Extraer una parte de una fecha</h2>
+<p>Un cast basta para separar la fecha y la hora; <code>EXTRACT()</code> devuelve cada campo como un número.</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">ts</span><span class="p">,</span><span class="w"> </span><span class="n">ts</span><span class="p">::</span><span class="nb">date</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">day</span><span class="p">,</span><span class="w"> </span><span class="n">ts</span><span class="p">::</span><span class="k">time</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">time</span><span class="p">,</span>
+<span class="w">       </span><span class="k">EXTRACT</span><span class="p">(</span><span class="k">YEAR</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ts</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">year</span><span class="p">,</span><span class="w"> </span><span class="k">EXTRACT</span><span class="p">(</span><span class="k">MONTH</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ts</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">month</span><span class="p">,</span><span class="w"> </span><span class="k">EXTRACT</span><span class="p">(</span><span class="k">DAY</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ts</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">day_of_month</span><span class="p">,</span>
+<span class="w">       </span><span class="k">EXTRACT</span><span class="p">(</span><span class="n">HOUR</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ts</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="k">EXTRACT</span><span class="p">(</span><span class="k">MINUTE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ts</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">min</span><span class="p">,</span><span class="w"> </span><span class="k">EXTRACT</span><span class="p">(</span><span class="k">SECOND</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ts</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">sec</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">ma_table</span><span class="p">;</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>         ts          |    day     |   time   | year | month | day_of_month | h  | min |    sec
+---------------------+------------+----------+------+-------+--------------+----+-----+-----------
+ 2012-09-01 16:00:30 | 2012-09-01 | 16:00:30 | 2012 |     9 |            1 | 16 |   0 | 30.000000
+</code></pre></div>
+
+<p>Desde PostgreSQL 14, <code>EXTRACT()</code> devuelve un <code>numeric</code>; de ahí los decimales en los segundos. <code>date_part('year', ts)</code> hace lo mismo y devuelve un <code>double precision</code>.</p>
+<p><code>date_trunc()</code> no tiene equivalente directo en MySQL y se usa todo el tiempo: trunca una fecha a la unidad indicada. Es la herramienta ideal para agrupar por mes, semana u hora.</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">ts</span><span class="p">,</span><span class="w"> </span><span class="n">date_trunc</span><span class="p">(</span><span class="s1">&#39;month&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">ts</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">month</span><span class="p">,</span><span class="w"> </span><span class="n">date_trunc</span><span class="p">(</span><span class="s1">&#39;hour&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">ts</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">hour</span><span class="p">,</span><span class="w"> </span><span class="n">date_trunc</span><span class="p">(</span><span class="s1">&#39;week&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">ts</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">week</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ma_table</span><span class="p">;</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>         ts          |        month        |        hour         |        week
+---------------------+---------------------+---------------------+---------------------
+ 2012-09-01 16:00:30 | 2012-09-01 00:00:00 | 2012-09-01 16:00:00 | 2012-08-27 00:00:00
+</code></pre></div>
+
+<p>La semana empieza el lunes (estándar ISO). Los calendar fields también están disponibles con <code>EXTRACT()</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">ts</span><span class="p">,</span><span class="w"> </span><span class="n">to_char</span><span class="p">(</span><span class="n">ts</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Day&#39;</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">day_name</span><span class="p">,</span><span class="w"> </span><span class="k">EXTRACT</span><span class="p">(</span><span class="n">DOW</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ts</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">dow</span><span class="p">,</span><span class="w"> </span><span class="k">EXTRACT</span><span class="p">(</span><span class="n">ISODOW</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ts</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">isodow</span><span class="p">,</span>
+<span class="w">       </span><span class="k">EXTRACT</span><span class="p">(</span><span class="n">WEEK</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ts</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">week</span><span class="p">,</span><span class="w"> </span><span class="k">EXTRACT</span><span class="p">(</span><span class="n">QUARTER</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ts</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">quarter</span><span class="p">,</span><span class="w"> </span><span class="k">EXTRACT</span><span class="p">(</span><span class="n">DOY</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ts</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">day_of_year</span><span class="p">,</span>
+<span class="w">       </span><span class="p">(</span><span class="n">date_trunc</span><span class="p">(</span><span class="s1">&#39;month&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">ts</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">interval</span><span class="w"> </span><span class="s1">&#39;1 month - 1 day&#39;</span><span class="p">)::</span><span class="nb">date</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">last_day</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">ma_table</span><span class="p">;</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>         ts          | day_name  | dow | isodow | week | quarter | day_of_year |  last_day
+---------------------+-----------+-----+--------+------+---------+-------------+------------
+ 2012-09-01 16:00:30 | Saturday  |   6 |      6 |   35 |       3 |         245 | 2012-09-30
+</code></pre></div>
+
+<p><code>DOW</code> va de 0 (domingo) a 6, e <code>ISODOW</code> de 1 (lunes) a 7 (domingo). A diferencia de MySQL, <code>EXTRACT(WEEK ...)</code> siempre es la ISO 8601 week: el 2027-01-01 cae en la semana 53 del ISO year 2026. Para mostrar ambos juntos, usa <code>to_char(ts, 'IYYY-IW')</code>, nunca <code>'YYYY-IW'</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">EXTRACT</span><span class="p">(</span><span class="n">WEEK</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="nb">date</span><span class="w"> </span><span class="s1">&#39;2027-01-01&#39;</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">week</span><span class="p">,</span><span class="w"> </span><span class="k">EXTRACT</span><span class="p">(</span><span class="n">ISOYEAR</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="nb">date</span><span class="w"> </span><span class="s1">&#39;2027-01-01&#39;</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">iso_year</span><span class="p">,</span><span class="w"> </span><span class="n">to_char</span><span class="p">(</span><span class="nb">date</span><span class="w"> </span><span class="s1">&#39;2027-01-01&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;IYYY-IW&#39;</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">iso</span><span class="p">;</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code> week | iso_year |   iso
+------+----------+---------
+   53 |     2026 | 2026-53
+</code></pre></div>
+
+<p>No existe una función <code>LAST_DAY()</code>: el último día del mes es el primer día del mes, más un mes, menos un día, como en la consulta anterior.</p>
+<h2>Formatear una fecha</h2>
+<p><code>to_char()</code> cumple el papel de <code>DATE_FORMAT()</code> de MySQL, con patrones distintos: sin <code>%</code>, sino con palabras clave en mayúsculas.</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">ts</span><span class="p">,</span><span class="w"> </span><span class="n">to_char</span><span class="p">(</span><span class="n">ts</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;YYYY Month DD&#39;</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">long</span><span class="p">,</span><span class="w"> </span><span class="n">to_char</span><span class="p">(</span><span class="n">ts</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;FMMM/FMDD/YY HH12:MI:SS AM&#39;</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">short</span><span class="p">,</span><span class="w"> </span><span class="n">to_char</span><span class="p">(</span><span class="n">ts</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;DD/MM/YYYY HH24:MI&#39;</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">european</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ma_table</span><span class="p">;</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>         ts          |       long        |       short        |     european
+---------------------+-------------------+--------------------+------------------
+ 2012-09-01 16:00:30 | 2012 September 01 | 9/1/12 04:00:30 PM | 01/09/2012 16:00
+</code></pre></div>
+
+<p>Los nombres de días y meses se rellenan con espacios hasta 9 caracteres (<code>'Saturday '</code>); el prefijo <code>FM</code> elimina este padding y los leading zeros. Los patrones más útiles:</p>
+<table>
+<thead>
+<tr>
+<th>Patrón</th>
+<th>Significado</th>
+<th>Ejemplo</th>
+<th>Equivalente en MySQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>YYYY</code> / <code>YY</code></td>
+<td>Año, 4 o 2 dígitos</td>
+<td>2012 / 12</td>
+<td><code>%Y</code> / <code>%y</code></td>
+</tr>
+<tr>
+<td><code>MM</code> / <code>FMMM</code></td>
+<td>Mes, con o sin cero a la izquierda</td>
+<td>09 / 9</td>
+<td><code>%m</code> / <code>%c</code></td>
+</tr>
+<tr>
+<td><code>Month</code> / <code>Mon</code></td>
+<td>Nombre del mes, completo o abreviado</td>
+<td>September / Sep</td>
+<td><code>%M</code> / <code>%b</code></td>
+</tr>
+<tr>
+<td><code>DD</code> / <code>FMDD</code></td>
+<td>Día del mes, con o sin cero a la izquierda</td>
+<td>01 / 1</td>
+<td><code>%d</code> / <code>%e</code></td>
+</tr>
+<tr>
+<td><code>Day</code> / <code>Dy</code></td>
+<td>Nombre del día, completo o abreviado</td>
+<td>Saturday / Sat</td>
+<td><code>%W</code> / <code>%a</code></td>
+</tr>
+<tr>
+<td><code>HH24</code> / <code>HH12</code></td>
+<td>Hora, en formato de 24 o 12 horas</td>
+<td>16 / 04</td>
+<td><code>%H</code> / <code>%h</code></td>
+</tr>
+<tr>
+<td><code>MI</code> / <code>SS</code></td>
+<td>Minutos / segundos</td>
+<td>00 / 30</td>
+<td><code>%i</code> / <code>%s</code></td>
+</tr>
+<tr>
+<td><code>AM</code></td>
+<td>AM o PM</td>
+<td>PM</td>
+<td><code>%p</code></td>
+</tr>
+<tr>
+<td><code>IYYY-IW</code></td>
+<td>Año y semana ISO 8601</td>
+<td>2012-35</td>
+<td><code>%x-%v</code></td>
+</tr>
+</tbody>
+</table>
+<p>Ojo con la trampa clásica: <code>MM</code> es el mes y <code>MI</code>, los minutos. Para obtener los nombres en otro idioma, añade el prefijo <code>TM</code> y configura <code>lc_time</code>. La locale debe estar instalada en el servidor; si no, PostgreSQL rechaza el valor.</p>
+<div class="highlight"><pre><span></span><code><span class="k">SET</span><span class="w"> </span><span class="n">lc_time</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;fr_FR.UTF-8&#39;</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">to_char</span><span class="p">(</span><span class="n">ts</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;TMDay DD TMMonth YYYY&#39;</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">with_tm</span><span class="p">,</span><span class="w"> </span><span class="n">to_char</span><span class="p">(</span><span class="n">ts</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Day DD Month YYYY&#39;</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">without_tm</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ma_table</span><span class="p">;</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>         with_tm          |         without_tm
+--------------------------+-----------------------------
+ Samedi 01 Septembre 2012 | Saturday  01 September 2012
+</code></pre></div>
+
+<h2>Sumar o restar un intervalo</h2>
+<p>No hace falta <code>DATE_ADD()</code>: se suma un <code>interval</code> directamente, escrito en palabras y combinable.</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">ts</span><span class="p">,</span><span class="w"> </span><span class="n">ts</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">interval</span><span class="w"> </span><span class="s1">&#39;5 days&#39;</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">plus_5_days</span><span class="p">,</span><span class="w"> </span><span class="n">ts</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">interval</span><span class="w"> </span><span class="s1">&#39;1 year 10 months&#39;</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">plus_1_year_10_months</span><span class="p">,</span>
+<span class="w">       </span><span class="n">ts</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">interval</span><span class="w"> </span><span class="s1">&#39;1 month&#39;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">interval</span><span class="w"> </span><span class="s1">&#39;10 days&#39;</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">plus_1_month_10_days</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">ma_table</span><span class="p">;</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>         ts          |     plus_5_days     | plus_1_year_10_months | plus_1_month_10_days
+---------------------+---------------------+-----------------------+----------------------
+ 2012-09-01 16:00:30 | 2012-09-06 16:00:30 | 2014-07-01 16:00:30   | 2012-10-11 16:00:30
+</code></pre></div>
+
+<p>Para restar, el mismo principio. Sobre un <code>date</code>, un entero es un número de días. <code>make_interval()</code> construye un intervalo a partir de parámetros, práctico cuando el valor viene de una columna o de un parámetro de la consulta.</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">ts</span><span class="p">,</span><span class="w"> </span><span class="n">ts</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">interval</span><span class="w"> </span><span class="s1">&#39;2 hours&#39;</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">minus_2_hours</span><span class="p">,</span><span class="w"> </span><span class="n">ts</span><span class="p">::</span><span class="nb">date</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">minus_10_days</span><span class="p">,</span><span class="w"> </span><span class="n">ts</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">make_interval</span><span class="p">(</span><span class="n">weeks</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">minus_1_week</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ma_table</span><span class="p">;</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>         ts          |    minus_2_hours    | minus_10_days |    minus_1_week
+---------------------+---------------------+---------------+---------------------
+ 2012-09-01 16:00:30 | 2012-09-01 14:00:30 | 2012-08-22    | 2012-08-25 16:00:30
+</code></pre></div>
+
+<p>Igual que MySQL, PostgreSQL retrocede al último día del mes cuando el día de destino no existe. En consecuencia, sumar un mes dos veces no da el mismo resultado que sumar dos meses.</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="nb">date</span><span class="w"> </span><span class="s1">&#39;2024-01-31&#39;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">interval</span><span class="w"> </span><span class="s1">&#39;1 month&#39;</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="nb">date</span><span class="w"> </span><span class="s1">&#39;2023-01-31&#39;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">interval</span><span class="w"> </span><span class="s1">&#39;1 month&#39;</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="nb">date</span><span class="w"> </span><span class="s1">&#39;2024-02-29&#39;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">interval</span><span class="w"> </span><span class="s1">&#39;1 year&#39;</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">c</span><span class="p">;</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>          a          |          b          |          c
+---------------------+---------------------+---------------------
+ 2024-02-29 00:00:00 | 2023-02-28 00:00:00 | 2025-02-28 00:00:00
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="nb">date</span><span class="w"> </span><span class="s1">&#39;2024-01-31&#39;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">interval</span><span class="w"> </span><span class="s1">&#39;1 month&#39;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">interval</span><span class="w"> </span><span class="s1">&#39;1 month&#39;</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">twice</span><span class="p">,</span><span class="w"> </span><span class="nb">date</span><span class="w"> </span><span class="s1">&#39;2024-01-31&#39;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">interval</span><span class="w"> </span><span class="s1">&#39;2 months&#39;</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">at_once</span><span class="p">;</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>        twice        |       at_once
+---------------------+---------------------
+ 2024-03-29 00:00:00 | 2024-03-31 00:00:00
+</code></pre></div>
+
+<p>Sobre un <code>timestamptz</code>, <code>interval '1 day'</code> e <code>interval '24 hours'</code> no son equivalentes. Un día sigue el calendario del time zone de la sesión; las horas son horas reales. La diferencia se nota al pasar al daylight saving time:</p>
+<div class="highlight"><pre><span></span><code><span class="k">SET</span><span class="w"> </span><span class="n">timezone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Europe/Paris&#39;</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">timestamptz</span><span class="w"> </span><span class="s1">&#39;2024-03-30 12:00:00&#39;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">interval</span><span class="w"> </span><span class="s1">&#39;1 day&#39;</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">plus_1_day</span><span class="p">,</span><span class="w"> </span><span class="n">timestamptz</span><span class="w"> </span><span class="s1">&#39;2024-03-30 12:00:00&#39;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">interval</span><span class="w"> </span><span class="s1">&#39;24 hours&#39;</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">plus_24_hours</span><span class="p">;</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>       plus_1_day       |     plus_24_hours
+------------------------+------------------------
+ 2024-03-31 12:00:00+02 | 2024-03-31 13:00:00+02
+</code></pre></div>
+
+<p>Desde PostgreSQL 16, <code>date_add(ts, interval, 'Europe/Paris')</code> hace el mismo cálculo en un time zone dado, sea cual sea el de la sesión.</p>
+<h2>Diferencia entre dos fechas</h2>
+<p>No hay <code>DATEDIFF()</code> ni <code>TIMESTAMPDIFF()</code>: se resta. Dos valores <code>timestamp</code> dan un <code>interval</code>; dos valores <code>date</code> dan un número de días.</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">timestamp</span><span class="w"> </span><span class="s1">&#39;2012-12-31 12:36:00&#39;</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="k">timestamp</span><span class="w"> </span><span class="s1">&#39;2012-12-25 23:59:00&#39;</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">difference</span><span class="p">,</span><span class="w"> </span><span class="nb">date</span><span class="w"> </span><span class="s1">&#39;2012-12-31&#39;</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">date</span><span class="w"> </span><span class="s1">&#39;2012-12-25&#39;</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">days</span><span class="p">;</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>   difference    | days
+-----------------+------
+ 5 days 12:37:00 |    6
+</code></pre></div>
+
+<p>Para obtener la diferencia en otra unidad, extrae el número de segundos con <code>EXTRACT(EPOCH FROM ...)</code> y divide:</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">EXTRACT</span><span class="p">(</span><span class="n">EPOCH</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">timestamp</span><span class="w"> </span><span class="s1">&#39;2012-12-31 12:36:00&#39;</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="k">timestamp</span><span class="w"> </span><span class="s1">&#39;2012-12-25 23:59:00&#39;</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">60</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">minutes</span><span class="p">;</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>        minutes
+-----------------------
+ 7957.0000000000000000
+</code></pre></div>
+
+<p>Para años y meses, usa <code>age()</code>, que devuelve un intervalo «simbólico» en años, meses y días. Es la función adecuada para calcular una edad:</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">age</span><span class="p">(</span><span class="nb">date</span><span class="w"> </span><span class="s1">&#39;2026-11-07&#39;</span><span class="p">,</span><span class="w"> </span><span class="nb">date</span><span class="w"> </span><span class="s1">&#39;1990-11-08&#39;</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">age</span><span class="p">,</span><span class="w"> </span><span class="k">EXTRACT</span><span class="p">(</span><span class="k">YEAR</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">age</span><span class="p">(</span><span class="nb">date</span><span class="w"> </span><span class="s1">&#39;2026-11-07&#39;</span><span class="p">,</span><span class="w"> </span><span class="nb">date</span><span class="w"> </span><span class="s1">&#39;1990-11-08&#39;</span><span class="p">))</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">years</span><span class="p">;</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>           age            | years
+--------------------------+-------
+ 35 years 11 mons 29 days |    35
+</code></pre></div>
+
+<p>Como con <code>DATEDIFF()</code> en MySQL, la diferencia entre dos valores <code>date</code> cuenta calendar days, mientras que la diferencia entre dos valores <code>timestamp</code> cuenta la duración real:</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">timestamp</span><span class="w"> </span><span class="s1">&#39;2024-01-02 00:30:00&#39;</span><span class="p">::</span><span class="nb">date</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="k">timestamp</span><span class="w"> </span><span class="s1">&#39;2024-01-01 23:30:00&#39;</span><span class="p">::</span><span class="nb">date</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">calendar_days</span><span class="p">,</span>
+<span class="w">       </span><span class="k">timestamp</span><span class="w"> </span><span class="s1">&#39;2024-01-02 00:30:00&#39;</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="k">timestamp</span><span class="w"> </span><span class="s1">&#39;2024-01-01 23:30:00&#39;</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">duration</span><span class="p">;</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code> calendar_days | duration
+---------------+----------
+             1 | 01:00:00
+</code></pre></div>
+
+<h2>Convertir una fecha</h2>
+<p>Un string en formato ISO se convierte con un simple cast. Para otro formato, <code>to_date()</code> y <code>to_timestamp()</code> reciben el patrón como parámetro, con los mismos patrones que <code>to_char()</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">CAST</span><span class="p">(</span><span class="s1">&#39;2012-12-25&#39;</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">timestamp</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">iso</span><span class="p">,</span><span class="w"> </span><span class="n">to_date</span><span class="p">(</span><span class="s1">&#39;25/12/2012&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;DD/MM/YYYY&#39;</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">to_date</span><span class="p">,</span>
+<span class="w">       </span><span class="n">to_timestamp</span><span class="p">(</span><span class="s1">&#39;25/12/2012 14:30&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;DD/MM/YYYY HH24:MI&#39;</span><span class="p">)::</span><span class="k">timestamp</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">to_ts</span><span class="p">;</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>         iso         |  to_date   |        to_ts
+---------------------+------------+---------------------
+ 2012-12-25 00:00:00 | 2012-12-25 | 2012-12-25 14:30:00
+</code></pre></div>
+
+<p>Donde MySQL devuelve <code>NULL</code> con un warning, PostgreSQL lanza un error ante una fecha que no puede leer. El cast depende del parámetro <code>DateStyle</code> (<code>ISO, MDY</code> por defecto): <code>'25/12/2012'</code> se lee como el día 12 del mes 25.</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">CAST</span><span class="p">(</span><span class="s1">&#39;25/12/2012&#39;</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="nb">date</span><span class="p">);</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>ERROR:  date/time field value out of range: &quot;25/12/2012&quot;
+HINT:  Perhaps you need a different &quot;DateStyle&quot; setting.
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code><span class="k">SET</span><span class="w"> </span><span class="n">datestyle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;ISO, DMY&#39;</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="k">CAST</span><span class="p">(</span><span class="s1">&#39;25/12/2012&#39;</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="nb">date</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">dmy</span><span class="p">;</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>    dmy
+------------
+ 2012-12-25
+</code></pre></div>
+
+<p>Mejor no depender de este parámetro y usar <code>to_date()</code> de forma explícita. Para intercambiar fechas con una aplicación, <code>EXTRACT(EPOCH FROM ...)</code> da el timestamp Unix y <code>to_timestamp(número)</code> hace lo contrario, devolviendo un <code>timestamptz</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">SET</span><span class="w"> </span><span class="n">timezone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;UTC&#39;</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="k">EXTRACT</span><span class="p">(</span><span class="n">EPOCH</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">timestamptz</span><span class="w"> </span><span class="s1">&#39;2012-09-01 16:00:30+00&#39;</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">epoch</span><span class="p">,</span><span class="w"> </span><span class="n">to_timestamp</span><span class="p">(</span><span class="mi">1346515230</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">from_epoch</span><span class="p">;</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>       epoch       |       from_epoch
+-------------------+------------------------
+ 1346515230.000000 | 2012-09-01 16:00:30+00
+</code></pre></div>
+
+<p>Por último, <code>AT TIME ZONE</code> reemplaza a <code>CONVERT_TZ()</code> de MySQL, con una sutileza: aplicado a un <code>timestamp</code>, indica en qué time zone está expresado el valor y devuelve un <code>timestamptz</code>; aplicado a un <code>timestamptz</code>, devuelve la hora local en el time zone pedido. De ahí la doble conversión para pasar de UTC a París. Los time zones con nombre vienen incluidos en PostgreSQL: no hay nada que cargar, a diferencia de MySQL.</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">timestamp</span><span class="w"> </span><span class="s1">&#39;2012-09-01 16:00:30&#39;</span><span class="w"> </span><span class="k">AT</span><span class="w"> </span><span class="k">TIME</span><span class="w"> </span><span class="k">ZONE</span><span class="w"> </span><span class="s1">&#39;UTC&#39;</span><span class="w"> </span><span class="k">AT</span><span class="w"> </span><span class="k">TIME</span><span class="w"> </span><span class="k">ZONE</span><span class="w"> </span><span class="s1">&#39;Europe/Paris&#39;</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">paris</span><span class="p">,</span>
+<span class="w">       </span><span class="n">timestamptz</span><span class="w"> </span><span class="s1">&#39;2012-09-01 16:00:30+00&#39;</span><span class="w"> </span><span class="k">AT</span><span class="w"> </span><span class="k">TIME</span><span class="w"> </span><span class="k">ZONE</span><span class="w"> </span><span class="s1">&#39;America/New_York&#39;</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">new_york</span><span class="p">;</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>        paris        |      new_york
+---------------------+---------------------
+ 2012-09-01 18:00:30 | 2012-09-01 12:00:30
+</code></pre></div>
+
+<h2>Generar una serie de fechas</h2>
+<p><code>generate_series()</code> produce una fila por día, semana o mes entre dos fechas. Útil para rellenar un calendario o para un reporte mensual que debe mostrar los meses sin datos:</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">jour</span><span class="p">::</span><span class="nb">date</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">day</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">generate_series</span><span class="p">(</span><span class="k">timestamp</span><span class="w"> </span><span class="s1">&#39;2012-09-01&#39;</span><span class="p">,</span><span class="w"> </span><span class="k">timestamp</span><span class="w"> </span><span class="s1">&#39;2012-09-03&#39;</span><span class="p">,</span><span class="w"> </span><span class="nb">interval</span><span class="w"> </span><span class="s1">&#39;1 day&#39;</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">jour</span><span class="p">;</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>    day
+------------
+ 2012-09-01
+ 2012-09-02
+ 2012-09-03
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">m</span><span class="p">::</span><span class="nb">date</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">month</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="n">o</span><span class="p">.</span><span class="n">ts</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">total</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">generate_series</span><span class="p">(</span><span class="k">timestamp</span><span class="w"> </span><span class="s1">&#39;2012-09-01&#39;</span><span class="p">,</span><span class="w"> </span><span class="k">timestamp</span><span class="w"> </span><span class="s1">&#39;2012-11-01&#39;</span><span class="p">,</span><span class="w"> </span><span class="nb">interval</span><span class="w"> </span><span class="s1">&#39;1 month&#39;</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">m</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="p">(</span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="k">timestamp</span><span class="w"> </span><span class="s1">&#39;2012-09-01 16:00:30&#39;</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;2012-09-15 10:00&#39;</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;2012-11-02 08:00&#39;</span><span class="p">))</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">o</span><span class="p">(</span><span class="n">ts</span><span class="p">)</span>
+<span class="w">       </span><span class="k">ON</span><span class="w"> </span><span class="n">date_trunc</span><span class="p">(</span><span class="s1">&#39;month&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">ts</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">m</span><span class="p">;</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>   month    | total
+------------+-------
+ 2012-09-01 |     2
+ 2012-10-01 |     0
+ 2012-11-01 |     1
+</code></pre></div>
+
+<p>Un simple <code>GROUP BY date_trunc('month', ts)</code> no habría mostrado octubre.</p>
+<h2>Filtrar por un período sin romper el índice</h2>
+<p>Como en MySQL, <code>WHERE EXTRACT(YEAR FROM created_at) = 2024</code> devuelve las filas correctas, pero impide usar el índice sobre <code>created_at</code>. En una tabla de 200 000 filas, PostgreSQL recorre la tabla completa:</p>
+<div class="highlight"><pre><span></span><code><span class="k">EXPLAIN</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="k">EXTRACT</span><span class="p">(</span><span class="k">YEAR</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">created_at</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2024</span><span class="p">;</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>                                QUERY PLAN
+--------------------------------------------------------------------------
+ Gather  (cost=1000.00..3946.71 rows=1000 width=4)
+   Workers Planned: 1
+   -&gt;  Parallel Seq Scan on orders  (cost=0.00..2846.71 rows=588 width=4)
+         Filter: (EXTRACT(year FROM created_at) = &#39;2024&#39;::numeric)
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code><span class="k">EXPLAIN</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="s1">&#39;2024-01-01&#39;</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="s1">&#39;2025-01-01&#39;</span><span class="p">;</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>                                QUERY PLAN
+------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on orders  (cost=715.91..2300.57 rows=33511 width=4)
+   Recheck Cond: ((created_at &gt;= &#39;2024-01-01 00:00:00&#39;::timestamp without time zone) AND (created_at &lt; &#39;2025-01-01 00:00:00&#39;::timestamp without time zone))
+   -&gt;  Bitmap Index Scan on idx_orders_created  (cost=0.00..707.53 rows=33511 width=0)
+         Index Cond: ((created_at &gt;= &#39;2024-01-01 00:00:00&#39;::timestamp without time zone) AND (created_at &lt; &#39;2025-01-01 00:00:00&#39;::timestamp without time zone))
+</code></pre></div>
+
+<p>La misma trampa con <code>BETWEEN '2024-01-01' AND '2024-12-31'</code> sobre un <code>timestamp</code>: el límite superior significa <code>2024-12-31 00:00:00</code>, así que se pierde todo el último día. En una tabla de prueba con una fila en <code>2024-12-31 23:59:59</code>, <code>BETWEEN</code> devuelve 2 filas donde <code>&gt;= ... &lt;</code> devuelve 3.</p>
+<p>Si siempre filtras por mes, PostgreSQL también permite un expression index:</p>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">idx_orders_month</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="p">(</span><span class="n">date_trunc</span><span class="p">(</span><span class="s1">&#39;month&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">created_at</span><span class="p">));</span>
+<span class="k">EXPLAIN</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">date_trunc</span><span class="p">(</span><span class="s1">&#39;month&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">created_at</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;2024-06-01&#39;</span><span class="p">;</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>                                                    QUERY PLAN
+------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on orders  (cost=37.51..1168.30 rows=3253 width=4)
+   Recheck Cond: (date_trunc(&#39;month&#39;::text, created_at) = &#39;2024-06-01 00:00:00&#39;::timestamp without time zone)
+   -&gt;  Bitmap Index Scan on idx_orders_month  (cost=0.00..36.69 rows=3253 width=0)
+         Index Cond: (date_trunc(&#39;month&#39;::text, created_at) = &#39;2024-06-01 00:00:00&#39;::timestamp without time zone)
+</code></pre></div>
+
+<p>Sobre una columna <code>timestamptz</code>, este índice se rechaza (<code>functions in index expression must be marked IMMUTABLE</code>), porque el resultado depende del time zone de la sesión. En ese caso hay que especificar el time zone: <code>date_trunc('month', created_at, 'Europe/Paris')</code>.</p>
+<h2>Equivalencias entre MySQL y PostgreSQL</h2>
+<table>
+<thead>
+<tr>
+<th>MySQL / MariaDB</th>
+<th>PostgreSQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NOW()</code></td>
+<td><code>now()</code> (inicio de la transacción) o <code>statement_timestamp()</code></td>
+</tr>
+<tr>
+<td><code>SYSDATE()</code></td>
+<td><code>clock_timestamp()</code></td>
+</tr>
+<tr>
+<td><code>UTC_TIMESTAMP()</code></td>
+<td><code>now() AT TIME ZONE 'UTC'</code></td>
+</tr>
+<tr>
+<td><code>YEAR(ts)</code>, <code>MONTH(ts)</code>...</td>
+<td><code>EXTRACT(YEAR FROM ts)</code>...</td>
+</tr>
+<tr>
+<td><code>DATE(ts)</code></td>
+<td><code>ts::date</code></td>
+</tr>
+<tr>
+<td><code>LAST_DAY(ts)</code></td>
+<td><code>(date_trunc('month', ts) + interval '1 month - 1 day')::date</code></td>
+</tr>
+<tr>
+<td><code>DATE_FORMAT(ts, '%d/%m/%Y')</code></td>
+<td><code>to_char(ts, 'DD/MM/YYYY')</code></td>
+</tr>
+<tr>
+<td><code>DATE_ADD(ts, INTERVAL 5 DAY)</code></td>
+<td><code>ts + interval '5 days'</code></td>
+</tr>
+<tr>
+<td><code>DATEDIFF(d1, d2)</code></td>
+<td><code>d1::date - d2::date</code></td>
+</tr>
+<tr>
+<td><code>TIMESTAMPDIFF(MINUTE, d1, d2)</code></td>
+<td><code>EXTRACT(EPOCH FROM d2 - d1) / 60</code></td>
+</tr>
+<tr>
+<td><code>TIMESTAMPDIFF(YEAR, d1, d2)</code></td>
+<td><code>EXTRACT(YEAR FROM age(d2, d1))</code></td>
+</tr>
+<tr>
+<td><code>STR_TO_DATE(s, '%d/%m/%Y')</code></td>
+<td><code>to_date(s, 'DD/MM/YYYY')</code></td>
+</tr>
+<tr>
+<td><code>UNIX_TIMESTAMP(ts)</code></td>
+<td><code>EXTRACT(EPOCH FROM ts)</code></td>
+</tr>
+<tr>
+<td><code>FROM_UNIXTIME(n)</code></td>
+<td><code>to_timestamp(n)</code></td>
+</tr>
+<tr>
+<td><code>CONVERT_TZ(ts, 'UTC', 'Europe/Paris')</code></td>
+<td><code>ts AT TIME ZONE 'UTC' AT TIME ZONE 'Europe/Paris'</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Preguntas frecuentes</h2>
+<h3>¿Cómo obtengo la fecha de ayer en PostgreSQL?</h3>
+<p><code>current_date - 1</code> para la fecha; <code>now() - interval '1 day'</code> para la fecha y la hora.</p>
+<h3>¿Cómo obtengo el primer y el último día del mes?</h3>
+<p><code>date_trunc('month', ts)</code> da el primer día; <code>(date_trunc('month', ts) + interval '1 month - 1 day')::date</code>, el último.</p>
+<h3>¿Cómo calculo una edad en años?</h3>
+<p><code>EXTRACT(YEAR FROM age(current_date, birth_date))</code>: <code>age()</code> cuenta años completos, así que el cumpleaños tiene que haber pasado.</p>
+<h3>¿Por qué now() siempre devuelve la misma hora en mi transacción?</h3>
+<p>Porque <code>now()</code> queda fijado al inicio de la transacción. Usa <code>clock_timestamp()</code> para la hora real, o <code>statement_timestamp()</code> para el inicio de cada statement.</p>
+<p>Para elegir cómo guardar fechas, la mayoría de los argumentos de <a href="https://www.mon-code.net/post/115/which-format-use-to-store-dates-in-database-with-mysql-mariadb-">which format to use to store dates with MySQL / MariaDB</a> también se aplican a PostgreSQL. Para leer un execution plan, consulta <a href="https://www.mon-code.net/post/144/using-explain-function-of-mysql-to-optimize-query">how to use EXPLAIN to optimize a query</a> (escrito para MySQL; el enfoque es el mismo).</p>
+<p>Documentación oficial de PostgreSQL 18: <a href="https://www.postgresql.org/docs/18/functions-datetime.html">date/time functions and operators</a>, <a href="https://www.postgresql.org/docs/18/functions-formatting.html">data type formatting functions</a> y <a href="https://www.postgresql.org/docs/18/datatype-datetime.html">date/time types</a>.</p>
+                <div class="clear"></div>
+
+                <div class="info">
+                    <a href="https://gcca.github.io/2026/12/06/fechas-en-postgresql/">posted at 14:36</a>
+                    &nbsp;&middot;&nbsp;<a href="https://gcca.github.io/category/setips.html" rel="tag">SE.Tips</a>
+                    &nbsp;&middot;
+                    &nbsp;<a href="https://gcca.github.io/tag/postgresql.html" class="tags">PostgreSQL</a>
+                    &nbsp;<a href="https://gcca.github.io/tag/sql.html" class="tags selected">SQL</a>
+                    &nbsp;<a href="https://gcca.github.io/tag/tips.html" class="tags">Tips</a>
+                </div>
+            </article>
+
+            <div class="clear"></div>
+            <footer>
+                <p>
+                <a href="https://github.com/tcarwash/blue-penguin-dark">Blue Penguin Dark</a> Theme
+                &middot;
+                Powered by <a href="http://getpelican.com">Pelican</a>
+                &middot;
+                <a href="https://gcca.github.io/feeds/all.rss.xml" rel="alternate">Rss Feed</a>
+                </p>
+            </footer>
+        </div>
+        <div class="clear"></div>
+    </div>
+</body>
+</html>
